@@ -12,7 +12,7 @@ Verwandte Dokumente: [Installation](installation.md) · [Neustart](neustart.md) 
 2. [Bestandsaufnahme](#2-bestandsaufnahme)
 3. [Fall wählen](#3-fall-wählen)
 4. [Sicherung vor dem Eingriff](#4-sicherung-vor-dem-eingriff)
-5. [Pakete, Klon und Abgleich](#5-pakete-klon-und-abgleich)
+5. [Admin-Benutzer, Pakete, Klon und Abgleich](#5-admin-benutzer-pakete-klon-und-abgleich)
 6. [Webserver anbinden](#6-webserver-anbinden)
 7. [Firewall](#7-firewall)
 8. [TLS-Zertifikat](#8-tls-zertifikat)
@@ -33,7 +33,7 @@ Verwandte Dokumente: [Installation](installation.md) · [Neustart](neustart.md) 
 | Programme | **`/usr/local/bin`** (z. B. `/usr/local/bin/sedat`) |
 | Konfiguration, Zustand, Logs | wie in der [Installation](installation.md): `/etc`, `/var/lib`, `/var/log` |
 
-**Kommt dazu:** Systembenutzer `seal-sync`, Klon `/opt/ppcshop-seal`, die Units `ppcshop-seal-abgleich.{service,timer}`, ein Konfigurationsstück für den vorhandenen Webserver (oder eine eigene Seite) und, falls nötig, der Name `www.ppcshop.online` im Zertifikat.
+**Kommt dazu:** Admin-Benutzer `ppcshop` (falls noch nicht vorhanden), Systembenutzer `seal-sync`, Klon `/opt/ppcshop-seal`, die Units `ppcshop-seal-abgleich.{service,timer}`, ein Konfigurationsstück für den vorhandenen Webserver (oder eine eigene Seite) und, falls nötig, der Name `www.ppcshop.online` im Zertifikat.
 
 **Bleibt unangetastet:** Hostname, Zeitzone, SSH-Konfiguration, Paketquellen, die bestehende Firewall (es wird höchstens eine Regel ergänzt), andere Seiten und die Default-Seite des Webservers, bestehende Zertifikate anderer Namen.
 
@@ -162,9 +162,34 @@ Wiederherstellen einzelner Dateien: `sudo tar -xzf /root/vor-ppcshop-seal-<Datum
 
 ---
 
-## 5. Pakete, Klon und Abgleich
+## 5. Admin-Benutzer, Pakete, Klon und Abgleich
 
-### 5.1 Pakete
+### 5.1 Admin-Benutzer `ppcshop`
+
+Der Admin-Benutzer heißt auf allen Servern **`ppcshop`**; denselben Benutzer verwendet später auch PPCShop selbst. Er ist ein Mensch-Konto mit `sudo` und SSH-Schlüssel, nicht zu verwechseln mit dem Systembenutzer `seal-sync`, dem nur der Klon gehört.
+
+```bash
+id ppcshop 2>/dev/null || sudo adduser ppcshop
+sudo usermod -aG sudo ppcshop
+id ppcshop                                  # Gruppe "sudo" muss dabei sein
+```
+
+Vom eigenen Rechner aus den SSH-Schlüssel hinterlegen und in einer **zweiten** Sitzung prüfen:
+
+```bash
+ssh-copy-id ppcshop@<server>
+ssh ppcshop@<server> sudo -v
+```
+
+Erlaubt die vorhandene SSH-Konfiguration nur bestimmte Benutzer (`AllowUsers`/`AllowGroups`), `ppcshop` dort ergänzen; sonst bleibt `/etc/ssh` unberührt:
+
+```bash
+sudo sshd -T | grep -iE '^(allowusers|allowgroups|passwordauthentication|permitrootlogin)'
+```
+
+Ab hier alle Schritte als `ppcshop` mit `sudo`.
+
+### 5.2 Pakete
 
 Nur nachinstallieren, was fehlt; kein `full-upgrade` im Zuge dieser Installation:
 
@@ -173,7 +198,7 @@ sudo apt update
 sudo apt install -y --no-upgrade git ca-certificates curl
 ```
 
-### 5.2 Klon nach /opt/ppcshop-seal
+### 5.3 Klon nach /opt/ppcshop-seal
 
 Wie [Installation 3.7](installation.md#37-siegel-repository-holen):
 
@@ -188,7 +213,7 @@ namei -l /opt/ppcshop-seal/README.md        # jeder Ordner mit "x" für andere
 
 Ist `/opt` auf dem Server mit `0700` oder `0750` angelegt, kann der Webserver nicht hineinsehen (403). Dann `sudo chmod o+x /opt`.
 
-### 5.3 Abgleich-Timer
+### 5.4 Abgleich-Timer
 
 Die beiden Units genau wie in [Installation 3.8](installation.md#38-abgleich-mit-github-systemd-timer) anlegen und starten (sie verwenden schon `/opt/ppcshop-seal`). Prüfen:
 
@@ -479,6 +504,7 @@ Zwischen `mv` und dem Reload des Webservers liefert `/seal/` kurz 404; im Zweife
 
 Checkliste zusätzlich zu Installation 7:
 
+- [ ] Anmeldung als `ppcshop` mit SSH-Schlüssel, `sudo` geht
 - [ ] Klon unter `/opt/ppcshop-seal`, Eigentümer `seal-sync`
 - [ ] Programme (falls Variante C) unter `/usr/local/bin`
 - [ ] andere Seiten unverändert erreichbar
@@ -510,6 +536,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 sudo rm -rf /opt/ppcshop-seal
 sudo userdel seal-sync
+# den Admin-Benutzer ppcshop NICHT löschen: er gehört auch zu PPCShop
 # Zertifikat nur löschen, wenn es eigens angelegt wurde:
 # sudo certbot delete --cert-name www.ppcshop.online
 ```
@@ -531,4 +558,5 @@ Vor dem Löschen der `include`/`Include`-Dateien erst die Zeilen aus den Seiten 
 | `/etc/apache2/sites-available/ppcshop-seal.conf` | eigener VirtualHost, nur wenn keiner für den Namen da war | 2, 3 |
 | `/etc/sedat/sedat.toml` | zusätzlicher Pfad `/seal` | 4 |
 | `/opt/sedat/`, `/usr/local/bin/sedat` | Quellcode und Programm, nur wenn sedat neu dazukommt | 3 (C) |
+| Benutzer `ppcshop` | Admin-Benutzer mit `sudo` (auch für PPCShop), nur wenn noch nicht vorhanden | alle |
 | `/root/vor-ppcshop-seal-<Datum>.tar.gz` | Sicherung vor dem Eingriff | alle |
