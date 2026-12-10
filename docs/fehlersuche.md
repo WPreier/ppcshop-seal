@@ -167,9 +167,9 @@ sudo tail -50 /var/log/letsencrypt/letsencrypt.log
 systemctl status ppcshop-seal-abgleich.service --no-pager
 journalctl -u ppcshop-seal-abgleich.service -n 50 --no-pager
 systemctl list-timers ppcshop-seal-abgleich.timer
-sudo -u seal-sync git -C /srv/ppcshop-seal status -sb
-sudo -u seal-sync git -C /srv/ppcshop-seal log --oneline -3
-sudo -u seal-sync git -C /srv/ppcshop-seal ls-remote origin main
+sudo -u seal-sync git -C /opt/ppcshop-seal status -sb
+sudo -u seal-sync git -C /opt/ppcshop-seal log --oneline -3
+sudo -u seal-sync git -C /opt/ppcshop-seal ls-remote origin main
 ```
 
 | Meldung | Ursache / Abhilfe |
@@ -177,8 +177,8 @@ sudo -u seal-sync git -C /srv/ppcshop-seal ls-remote origin main
 | `Could not resolve host: github.com` | DNS des Servers: `resolvectl status` bzw. `/etc/resolv.conf` |
 | `Failed to connect to github.com port 443` | ausgehender Verkehr gesperrt (Firewall des Anbieters, Proxy). Die `output`-Kette in `/etc/nftables.conf` lässt alles zu |
 | `fatal: Not possible to fast-forward, aborting.` | **Auf GitHub wurde die Historie umgeschrieben** oder lokal wurde etwas committet. Das darf bei diesem Repository nicht vorkommen (die Siegel bilden eine öffentliche Kette). **Nicht** einfach zurücksetzen: zuerst klären, was passiert ist (`git log --oneline main..origin/main` und `origin/main..main`), Vorfall dokumentieren, Prüfung mit `ppc-verify` durchführen. Erst danach ggf. neu klonen |
-| `error: Your local changes … would be overwritten` | Jemand hat Dateien im Klon geändert. `sudo -u seal-sync git -C /srv/ppcshop-seal status` und `diff` ansehen, Ursache klären, dann `sudo -u seal-sync git -C /srv/ppcshop-seal checkout -- .` |
-| `detected dubious ownership in repository` | Klon gehört nicht `seal-sync`: `sudo chown -R seal-sync:seal-sync /srv/ppcshop-seal` |
+| `error: Your local changes … would be overwritten` | Jemand hat Dateien im Klon geändert. `sudo -u seal-sync git -C /opt/ppcshop-seal status` und `diff` ansehen, Ursache klären, dann `sudo -u seal-sync git -C /opt/ppcshop-seal checkout -- .` |
+| `detected dubious ownership in repository` | Klon gehört nicht `seal-sync`: `sudo chown -R seal-sync:seal-sync /opt/ppcshop-seal` |
 | `Read-only file system` | `ReadWritePaths` in der Unit passt nicht zum Pfad |
 | Lauf ok, aber kein neues Siegel | Liegt es auf GitHub? `ls-remote` mit `log -1 origin/main` vergleichen. Wenn auf GitHub auch nichts: Problem beim täglichen Lauf auf der App-VM (`journalctl -u ppc-siegel`, PPCShop `docs/betrieb-siegel.md`) |
 
@@ -200,8 +200,8 @@ curl -sI https://www.ppcshop.online/seal/ | grep -iE '^(HTTP|server|x-request-id
 |---|---|---|
 | **301/302 im Kreis** | doppelte Umleitung HTTP→HTTPS (z. B. von Hand und von certbot) | Konfiguration auf eine Umleitung reduzieren |
 | **403** auf `/seal/` | kein `index.html` (Stufe 0, vor dem ersten Siegel) | erwartet; sonst Rechte prüfen (unten) |
-| **403** auf Dateien | Rechte: `namei -l /srv/ppcshop-seal/README.md` (jeder Ordner braucht `x` für andere); Apache: `<Directory>`-Block mit `Require all granted` fehlt | `sudo chmod 0755 /srv /srv/ppcshop-seal` |
-| **404** | falscher Pfad (`alias` braucht in nginx den abschließenden `/` auf **beiden** Seiten); Datei noch nicht abgeglichen; Host-Header passt zu keinem `server_name`/`ServerName` und die Anfrage landet woanders | `ls /srv/ppcshop-seal/…`; nginx: `sudo nginx -T \| grep -A3 'location /seal/'` |
+| **403** auf Dateien | Rechte: `namei -l /opt/ppcshop-seal/README.md` (jeder Ordner braucht `x` für andere); Apache: `<Directory>`-Block mit `Require all granted` fehlt | `sudo chmod 0755 /opt /opt/ppcshop-seal` |
+| **404** | falscher Pfad (`alias` braucht in nginx den abschließenden `/` auf **beiden** Seiten); Datei noch nicht abgeglichen; Host-Header passt zu keinem `server_name`/`ServerName` und die Anfrage landet woanders | `ls /opt/ppcshop-seal/…`; nginx: `sudo nginx -T \| grep -A3 'location /seal/'` |
 | **404** auf `.git/…` | gewollt | – |
 | **400** „broken header“ / „bad request“ | PROXY-Protocol passt nicht zusammen (Variante C) | [8. sedat](#proxy-protocol) |
 | **421** | Host/SNI passt zu keiner sedat-Route | `host` in `[[routes.hosts]]` prüfen |
@@ -344,8 +344,8 @@ Mehr Details aus sedat: in `/etc/sedat/sedat.toml` `[logging] level = "debug"`, 
   sudo ss -tlnp
   systemctl status nginx apache2 sedat ppcshop-seal-abgleich.service --no-pager 2>/dev/null
   journalctl -p warning -b --no-pager | tail -100
-  sudo -u seal-sync git -C /srv/ppcshop-seal status -sb
-  sudo -u seal-sync git -C /srv/ppcshop-seal log --oneline -3
+  sudo -u seal-sync git -C /opt/ppcshop-seal status -sb
+  sudo -u seal-sync git -C /opt/ppcshop-seal log --oneline -3
   /usr/local/bin/sedat --version 2>/dev/null
   nginx -v 2>&1; apache2 -v 2>/dev/null
 } > /tmp/seal-diagnose.txt 2>&1

@@ -36,11 +36,12 @@ openssl ts -verify -in seal/seal-000001.tsr -token_in -digest <seal-hash hex> -C
 
 ## Webserver einrichten und betreiben
 
-Anleitungen für den Server, der dieses Repository unter `https://www.ppcshop.online/seal/` ausliefert (ab frischem Debian 13):
+Anleitungen für den Server, der dieses Repository unter `https://www.ppcshop.online/seal/` ausliefert (ab frischem Debian 13 oder auf einem bestehenden Server). Installiert wird immer nach `/opt/ppcshop-seal` (allgemein `/opt/<name>`), Programme liegen immer in `/usr/local/bin`.
 
 | Dokument | Inhalt |
 |---|---|
 | [`docs/installation.md`](docs/installation.md) | Grundsystem, dann wahlweise **nginx**, **Apache** oder **sedat** (vorn, mit nginx/Apache auf 127.0.0.1 dahinter); TLS, Abgleich mit GitHub alle 15 Minuten, Abnahme |
+| [`docs/installation-bestehender-server.md`](docs/installation-bestehender-server.md) | Installation auf einem Server, auf dem schon etwas läuft: Bestandsaufnahme, Einbinden in vorhandenes nginx/Apache/sedat oder anderen Proxy, Firewall nur ergänzen, Umzug aus `/srv`, Abnahme, Rückbau |
 | [`docs/neustart.md`](docs/neustart.md) | Reload oder Restart, Reihenfolge der Dienste, Rechner neu starten, Prüfung danach |
 | [`docs/fehlersuche.md`](docs/fehlersuche.md) | Schnellcheck, DNS, Firewall, Dienste, TLS, Abgleich, HTTP-Fehlercodes, sedat, Logs |
 
