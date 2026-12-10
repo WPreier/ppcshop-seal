@@ -76,8 +76,8 @@ Wurde bei der Installation ein root-Passwort gesetzt, ist `sudo` nicht installie
 su -
 apt update
 apt install -y sudo
-adduser seal                # eigener Admin-Benutzer, falls noch keiner existiert
-usermod -aG sudo seal
+adduser ppcshop             # gemeinsamer Admin-Benutzer (Siegel-Server und PPCShop)
+usermod -aG sudo ppcshop
 exit
 ```
 
@@ -135,7 +135,7 @@ Eine richtige Uhr ist Pflicht: TLS-Zertifikate und die Zeiten in den Logs hänge
 Vorher den eigenen öffentlichen SSH-Schlüssel hinterlegen (vom eigenen Rechner aus):
 
 ```bash
-ssh-copy-id seal@<server>
+ssh-copy-id ppcshop@<server>
 ```
 
 In einer **zweiten** Sitzung prüfen, dass die Anmeldung mit Schlüssel klappt. Erst dann:

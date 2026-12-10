@@ -6,6 +6,15 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.4.1] – 2026-12-10
+
+### Geändert
+- Admin-Benutzer in der Installation: `seal` → `ppcshop`. Derselbe Benutzer wird künftig auch vom eigentlichen PPCShop verwendet; der Systembenutzer `seal-sync` für den Klon bleibt.
+- `docs/installation-bestehender-server.md`: neuer Abschnitt 5.1 „Admin-Benutzer `ppcshop`“ (anlegen falls nötig, `sudo`, SSH-Schlüssel, `AllowUsers` prüfen); Rückbau löscht `ppcshop` nicht.
+
+### Hinzugefügt
+- `docs/installation-kmbhelp.md`: Ablauf für den bestehenden Server kmbhelp (Debian 13, nginx, ufw, certbot) mit eigener nginx-Seite und eigenem Zertifikat für `www.ppcshop.online`, ohne KMBHelp zu berühren.
+
 ## [0.4.0] – 2026-12-10
 
 ### Hinzugefügt
@@ -71,7 +80,8 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.2.0...v0.3.0

@@ -42,6 +42,7 @@ Anleitungen für den Server, der dieses Repository unter `https://www.ppcshop.on
 |---|---|
 | [`docs/installation.md`](docs/installation.md) | Grundsystem, dann wahlweise **nginx**, **Apache** oder **sedat** (vorn, mit nginx/Apache auf 127.0.0.1 dahinter); TLS, Abgleich mit GitHub alle 15 Minuten, Abnahme |
 | [`docs/installation-bestehender-server.md`](docs/installation-bestehender-server.md) | Installation auf einem Server, auf dem schon etwas läuft: Bestandsaufnahme, Einbinden in vorhandenes nginx/Apache/sedat oder anderen Proxy, Firewall nur ergänzen, Umzug aus `/srv`, Abnahme, Rückbau |
+| [`docs/installation-kmbhelp.md`](docs/installation-kmbhelp.md) | Ablauf für den bestehenden Server kmbhelp (nginx, ufw, certbot), Schritt für Schritt |
 | [`docs/neustart.md`](docs/neustart.md) | Reload oder Restart, Reihenfolge der Dienste, Rechner neu starten, Prüfung danach |
 | [`docs/fehlersuche.md`](docs/fehlersuche.md) | Schnellcheck, DNS, Firewall, Dienste, TLS, Abgleich, HTTP-Fehlercodes, sedat, Logs |
 
