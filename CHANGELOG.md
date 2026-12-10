@@ -6,6 +6,14 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.2.0] – 2026-12-10
+
+### Hinzugefügt
+- `docs/installation.md`: Installation des Siegel-Webservers ab frischem Debian 13 (Grundsystem, Firewall, SSH, automatische Updates, Klon unter `/srv/ppcshop-siegel` mit systemd-Timer zum Abgleich) in drei Varianten: nginx, Apache, sedat vorn mit nginx oder Apache auf 127.0.0.1 und PROXY Protocol v2. TLS über certbot bzw. ACME DNS-01 in sedat.
+- `docs/neustart.md`: Reload/Restart je Dienst, Reihenfolge beim Hochfahren, Neustart des Rechners, Prüfung danach.
+- `docs/fehlersuche.md`: Fehlersuche Schicht für Schicht, mit Tabellen zu typischen Meldungen und den Logs.
+- README: Abschnitt „Webserver einrichten und betreiben“.
+
 ## [0.1.1] – 2026-12-10
 
 ### Hinzugefügt
@@ -26,6 +34,7 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-siegel/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/WPreier/ppcshop-siegel/releases/tag/v0.1.0

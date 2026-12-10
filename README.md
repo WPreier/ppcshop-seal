@@ -31,6 +31,16 @@ openssl ts -verify -in siegel/siegel-000001.tsr -token_in -digest <siegel-hash h
 
 `<siegel-hash>` ist SHA-256 über `"PPC-SIEGEL" 0x00 0x01` und den Siegelkörper in RFC-8785-Form; er steht im nächsten Siegel als `vorgaenger` und auf der Seite `index.html`.
 
+## Webserver einrichten und betreiben
+
+Anleitungen für den Server, der dieses Repository unter `https://www.ppcshop.online/siegel/` ausliefert (ab frischem Debian 13):
+
+| Dokument | Inhalt |
+|---|---|
+| [`docs/installation.md`](docs/installation.md) | Grundsystem, dann wahlweise **nginx**, **Apache** oder **sedat** (vorn, mit nginx/Apache auf 127.0.0.1 dahinter); TLS, Abgleich mit GitHub alle 15 Minuten, Abnahme |
+| [`docs/neustart.md`](docs/neustart.md) | Reload oder Restart, Reihenfolge der Dienste, Rechner neu starten, Prüfung danach |
+| [`docs/fehlersuche.md`](docs/fehlersuche.md) | Schnellcheck, DNS, Firewall, Dienste, TLS, Abgleich, HTTP-Fehlercodes, sedat, Logs |
+
 ## Versionierung
 
 Die Versionsnummer in `VERSION` beschreibt **Aufbau, Dateiformate und Beschreibung dieses Repositorys**, nicht die einzelnen Siegel. Sie folgt [Semantic Versioning](https://semver.org/lang/de/):
@@ -45,7 +55,7 @@ Jede Version bekommt einen Git-Tag `vX.Y.Z` und einen Eintrag in [`CHANGELOG.md`
 
 Format, Schlüssel und Ablauf: PPCShop `docs/betrieb-siegel.md` und `docs/schnittstellen/`; Plan: ShopPlan Kap. 06.
 
-Solange der Shop nicht in Betrieb ist (Stufe 0), ist dieses Repository leer bis auf diese Beschreibung.
+Solange der Shop nicht in Betrieb ist (Stufe 0), enthält dieses Repository noch keine Siegel, nur diese Beschreibung und die Betriebsanleitungen unter `docs/`.
 
 ## Lizenz und Hersteller
 
