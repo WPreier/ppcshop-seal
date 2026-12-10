@@ -334,7 +334,7 @@ curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1/seal/README.md
 curl -s  -o /dev/null -w '%{http_code}\n' -H 'Host: www.ppcshop.online' http://127.0.0.1/seal/.git/config   # 404
 ```
 
-Hinweis: Solange der Shop noch keine Siegel erzeugt (Stufe 0), gibt es kein `index.html`; `/seal/` antwortet dann mit **403** oder **404**. Das ist erwartet.
+Hinweis: Solange der Shop noch keine Siegel erzeugt (Stufe 0), gibt es kein `index.html`; `/seal/` antwortet dann mit **403** (kein Index, `autoindex off`). Das ist erwartet.
 
 ### 4.3 TLS mit Let's Encrypt
 
@@ -505,8 +505,8 @@ server {
     real_ip_header proxy_protocol;
 
     location ~ /\. { return 404; }
-    location = /        { return 302 /seal/; }
-    location = /seal  { return 301 /seal/; }
+    location = /     { return 302 /seal/; }
+    location = /seal { return 301 /seal/; }
 
     location /seal/ {
         alias /srv/ppcshop-seal/;
@@ -812,7 +812,7 @@ Auf dem Server:
 
 ```bash
 systemctl --failed                                  # leer
-systemctl list-timers ppcshop-seal-abgleich.timer # nächster Lauf geplant
+systemctl list-timers ppcshop-seal-abgleich.timer   # nächster Lauf geplant
 sudo -u seal-sync git -C /srv/ppcshop-seal status -sb   # "## main...origin/main", keine Änderungen
 ```
 
@@ -821,7 +821,7 @@ Checkliste:
 - [ ] DNS zeigt auf den Server
 - [ ] Firewall aktiv, SSH nur mit Schlüssel
 - [ ] Abgleich-Timer läuft, letzter Lauf erfolgreich
-- [ ] `https://www.ppcshop.online/seal/` erreichbar (Stufe 0: 403/404 bis zum ersten `index.html`)
+- [ ] `https://www.ppcshop.online/seal/` erreichbar (Stufe 0: 403 bis zum ersten `index.html`)
 - [ ] `.git` nicht erreichbar (404)
 - [ ] Zertifikat gültig, Erneuerung eingerichtet (certbot.timer bzw. sedat ACME)
 - [ ] Neustart einmal geprobt ([Neustart](neustart.md))
@@ -839,7 +839,9 @@ Sobald Siegel da sind, zusätzlich: Seite zeigt die Liste, `seal/seal-000001.jso
 | `/etc/nftables.conf` | Firewall | alle |
 | `/etc/ssh/sshd_config.d/10-haertung.conf` | SSH-Härtung | alle |
 | `/etc/nginx/sites-available/ppcshop-seal` | Seite (öffentlich bzw. Backend 127.0.0.1:9080) | A, C |
-| `/etc/apache2/sites-available/ppcshop-seal.conf` (+ `-le-ssl.conf`) | Seite | B, C |
+| `/etc/apache2/sites-available/ppcshop-seal.conf` | Seite (öffentlich bzw. Backend 127.0.0.1:9080) | B, C |
+| `/etc/apache2/sites-available/ppcshop-seal-le-ssl.conf` | TLS-Seite, von certbot angelegt | B |
+| `/etc/apache2/ports.conf` | nur `Listen 127.0.0.1:9080` | C (Apache) |
 | `/etc/letsencrypt/` | Zertifikate von certbot | A, B |
 | `/opt/sedat/` | Quellcode und Bau von sedat | C |
 | `/usr/local/bin/sedat` | Programm | C |

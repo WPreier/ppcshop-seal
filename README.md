@@ -10,6 +10,9 @@
 | `seal/seal-NNNNNN.tsr` | qualifizierter Zeitstempel nach RFC 3161 / eIDAS über das Siegel (sobald der Vertrauensdiensteanbieter feststeht) | derselbe Lauf |
 | `index.html` | Liste aller Siegel (auch unter `https://www.ppcshop.online/seal/`) | derselbe Lauf |
 | `schluessel/<id>.oeffentlich.json` | öffentliche Schlüssel der Signier-VM | von Hand, bei jedem Schlüsselwechsel |
+| `docs/` | Anleitungen für den Webserver (siehe unten) | von Hand |
+| `VERSION`, `CHANGELOG.md` | Versionsnummer und Änderungen an Aufbau und Beschreibung (siehe „Versionierung“) | von Hand |
+| `LICENSE`, `NOTICE` | Lizenz und Herstellerangaben | von Hand |
 
 Der Lauf legt Siegel und Zeitstempel nur neu an und ändert oder löscht nie eine bestehende Datei; einzig `index.html` wird bei jedem Lauf neu geschrieben. Die Git-Historie ist damit eine zweite, öffentliche Kette: ein Siegel, das hier einmal stand, kann nicht unbemerkt verschwinden.
 
