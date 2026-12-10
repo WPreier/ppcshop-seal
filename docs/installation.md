@@ -2,7 +2,7 @@
 
 Diese Anleitung richtet einen Server ein, der die öffentlichen Siegel aus diesem Repository unter `https://www.ppcshop.online/seal/` ausliefert. Ausgangspunkt ist ein frisch installiertes **Debian 13 „trixie“** mit nichts als dem Basissystem (bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge“ gewählt).
 
-Verwandte Dokumente: [Neustart](neustart.md) · [Fehlersuche](fehlersuche.md) · Verfahren und täglicher Lauf: PPCShop `docs/betrieb-siegel.md`.
+Verwandte Dokumente: [Installation auf einem bestehenden Server](installation-bestehender-server.md) · [Neustart](neustart.md) · [Fehlersuche](fehlersuche.md) · Verfahren und täglicher Lauf: PPCShop `docs/betrieb-siegel.md`.
 
 ## Inhalt
 
@@ -23,7 +23,7 @@ Verwandte Dokumente: [Neustart](neustart.md) · [Fehlersuche](fehlersuche.md) ·
 GitHub: WPreier/ppcshop-seal  (täglicher Siegellauf pusht um ca. 02:15)
           │  git fetch + merge --ff-only, alle 15 Minuten (systemd-Timer)
           ▼
-/srv/ppcshop-seal   (Klon, nur lesend ausgeliefert)
+/opt/ppcshop-seal   (Klon, nur lesend ausgeliefert)
           │
           ▼
 Webserver ──► https://www.ppcshop.online/seal/
@@ -40,6 +40,10 @@ Der Webserver liefert nur statische Dateien aus. Er schreibt nie in das Reposito
 Pro Server genau **eine** Variante. Abschnitt 3 ist für alle gleich, danach nur den Abschnitt der gewählten Variante.
 
 Schreibweise: Befehle mit `sudo` laufen als Administrator. `www.ppcshop.online` und `admin@ppc.at` sind durch die echten Werte zu ersetzen, wo sie abweichen.
+
+Verzeichnisse: Alles, was diese Anleitung selbst installiert, liegt unter **`/opt/<name>`** (Klon `/opt/ppcshop-seal`, sedat-Quellcode `/opt/sedat`); Programme liegen immer in **`/usr/local/bin`** (z. B. `/usr/local/bin/sedat`). Konfiguration, Zustand und Logs bleiben an den Debian-üblichen Orten (`/etc`, `/var/lib`, `/var/log`).
+
+Läuft auf dem Server schon etwas (Webserver, Firewall, andere Seiten), statt dieser Anleitung [Installation auf einem bestehenden Server](installation-bestehender-server.md) nehmen.
 
 ---
 
@@ -197,11 +201,11 @@ Wichtig: Die SSH-Sitzung offen lassen und in einer zweiten Sitzung testen, ob ma
 Ein eigener Systembenutzer `seal-sync` besitzt den Klon; der Webserver liest nur.
 
 ```bash
-sudo useradd --system --home-dir /srv/ppcshop-seal --no-create-home \
+sudo useradd --system --home-dir /opt/ppcshop-seal --no-create-home \
     --shell /usr/sbin/nologin seal-sync
-sudo install -d -o seal-sync -g seal-sync -m 0755 /srv/ppcshop-seal
-sudo -u seal-sync git clone https://github.com/WPreier/ppcshop-seal.git /srv/ppcshop-seal
-sudo -u seal-sync git -C /srv/ppcshop-seal log --oneline -3
+sudo install -d -o seal-sync -g seal-sync -m 0755 /opt/ppcshop-seal
+sudo -u seal-sync git clone https://github.com/WPreier/ppcshop-seal.git /opt/ppcshop-seal
+sudo -u seal-sync git -C /opt/ppcshop-seal log --oneline -3
 ```
 
 Das Repository ist öffentlich; für das Lesen braucht es keinen Schlüssel. Dateien sind danach `0644`, Ordner `0755`, also für den Webserver lesbar.
@@ -220,14 +224,14 @@ After=network-online.target
 Type=oneshot
 User=seal-sync
 Group=seal-sync
-WorkingDirectory=/srv/ppcshop-seal
+WorkingDirectory=/opt/ppcshop-seal
 ExecStart=/usr/bin/git fetch --quiet origin main
 ExecStart=/usr/bin/git merge --ff-only --quiet origin/main
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadWritePaths=/srv/ppcshop-seal
+ReadWritePaths=/opt/ppcshop-seal
 EOF
 
 sudo tee /etc/systemd/system/ppcshop-seal-abgleich.timer >/dev/null <<'EOF'
@@ -299,7 +303,7 @@ server {
     }
 
     location /seal/ {
-        alias /srv/ppcshop-seal/;
+        alias /opt/ppcshop-seal/;
         index index.html;
         autoindex off;
 
@@ -396,8 +400,8 @@ sudo tee /etc/apache2/sites-available/ppcshop-seal.conf >/dev/null <<'EOF'
     # Versteckte Dateien (.git, .gitattributes, ...) nie ausliefern
     RedirectMatch 404 "/\.(?!well-known/)"
 
-    Alias /seal/ /srv/ppcshop-seal/
-    <Directory /srv/ppcshop-seal>
+    Alias /seal/ /opt/ppcshop-seal/
+    <Directory /opt/ppcshop-seal>
         Options -Indexes -FollowSymLinks
         AllowOverride None
         Require all granted
@@ -476,7 +480,7 @@ Weiter mit [7. Abnahme](#7-abnahme).
 Internet ──TCP 443/80──► sedat (TLS, ACME DNS-01, Limits, Sperren, Sicherheits-Header)
                            │ PROXY Protocol v2, http://127.0.0.1:9080
                            ▼
-                         nginx (oder Apache) nur auf 127.0.0.1:9080 ──► /srv/ppcshop-seal
+                         nginx (oder Apache) nur auf 127.0.0.1:9080 ──► /opt/ppcshop-seal
 ```
 
 sedat ist ein Reverse-Proxy und liefert selbst keine Dateien aus. Deshalb läuft ein schlanker nginx (6.1a) **oder** Apache (6.1b) nur auf der Loopback-Adresse. sedat schickt standardmäßig einen PROXY-Protocol-v2-Kopf mit der echten Client-Adresse voran; das Backend muss ihn erwarten (sonst siehe [Fehlersuche](fehlersuche.md#8-variante-c-sedat)).
@@ -509,7 +513,7 @@ server {
     location = /seal { return 301 /seal/; }
 
     location /seal/ {
-        alias /srv/ppcshop-seal/;
+        alias /opt/ppcshop-seal/;
         index index.html;
         autoindex off;
         types {
@@ -555,8 +559,8 @@ sudo tee /etc/apache2/sites-available/ppcshop-seal.conf >/dev/null <<'EOF'
     RedirectMatch 301 ^/seal$ /seal/
     RedirectMatch 404 "/\.(?!well-known/)"
 
-    Alias /seal/ /srv/ppcshop-seal/
-    <Directory /srv/ppcshop-seal>
+    Alias /seal/ /opt/ppcshop-seal/
+    <Directory /opt/ppcshop-seal>
         Options -Indexes -FollowSymLinks
         AllowOverride None
         Require all granted
@@ -813,7 +817,7 @@ Auf dem Server:
 ```bash
 systemctl --failed                                  # leer
 systemctl list-timers ppcshop-seal-abgleich.timer   # nächster Lauf geplant
-sudo -u seal-sync git -C /srv/ppcshop-seal status -sb   # "## main...origin/main", keine Änderungen
+sudo -u seal-sync git -C /opt/ppcshop-seal status -sb   # "## main...origin/main", keine Änderungen
 ```
 
 Checkliste:
@@ -834,7 +838,7 @@ Sobald Siegel da sind, zusätzlich: Seite zeigt die Liste, `seal/seal-000001.jso
 
 | Pfad | Zweck | Variante |
 |---|---|---|
-| `/srv/ppcshop-seal/` | Klon des Repositorys (Eigentümer `seal-sync`) | alle |
+| `/opt/ppcshop-seal/` | Klon des Repositorys (Eigentümer `seal-sync`) | alle |
 | `/etc/systemd/system/ppcshop-seal-abgleich.{service,timer}` | Abgleich mit GitHub alle 15 min | alle |
 | `/etc/nftables.conf` | Firewall | alle |
 | `/etc/ssh/sshd_config.d/10-haertung.conf` | SSH-Härtung | alle |

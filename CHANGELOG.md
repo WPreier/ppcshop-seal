@@ -6,6 +6,15 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.4.0] – 2026-12-10
+
+### Hinzugefügt
+- `docs/installation-bestehender-server.md`: Prozedur für die Installation auf einem bestehenden Server. Bestandsaufnahme (Ports, vorhandene Seiten, Firewall, Zertifikate, Reste), fünf Fälle (nginx, Apache, Ports frei, sedat vorn, anderer Proxy vorn) mit Einbinden per `include`/`Include` statt neuer Seite, Firewall nur ergänzen statt ersetzen, Sicherung vorher, Umzug einer Installation aus `/srv/ppcshop-seal`, Abnahme mit Vergleich der anderen Seiten, Rückbau.
+- Feste Verzeichnisregel in `docs/installation.md` und README: Installationsverzeichnis immer unter `/opt/<name>`, Programme immer in `/usr/local/bin`.
+
+### Geändert
+- Klon des Repositorys auf dem Webserver: `/srv/ppcshop-seal` → `/opt/ppcshop-seal` (Installation, Abgleich-Unit, nginx/Apache-Konfiguration, Neustart, Fehlersuche). Bestehende Installationen: siehe Abschnitt 9 der neuen Prozedur.
+
 ## [0.3.1] – 2026-12-10
 
 Abgleich von Dokumentation und Repository-Stand, nur Korrekturen an Texten.
@@ -62,7 +71,8 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.1.1...v0.2.0

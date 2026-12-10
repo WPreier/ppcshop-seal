@@ -116,7 +116,7 @@ Nicht zwischen **02:00 und 02:45 Wiener Zeit**: Um 02:15 pusht der tägliche Sie
 ```bash
 # 1. Vorher: Stand festhalten
 systemctl --failed
-sudo -u seal-sync git -C /srv/ppcshop-seal log --oneline -1
+sudo -u seal-sync git -C /opt/ppcshop-seal log --oneline -1
 
 # 2. Optional Konfiguration prüfen, damit nach dem Start nichts hängen bleibt
 sudo nginx -t                    # A, C mit nginx
@@ -178,7 +178,7 @@ Nach spätestens etwa 3 Minuten:
 
 ```bash
 journalctl -u ppcshop-seal-abgleich.service -b --no-pager | tail -5   # erfolgreicher Lauf seit Boot
-sudo -u seal-sync git -C /srv/ppcshop-seal status -sb                   # ## main...origin/main
+sudo -u seal-sync git -C /opt/ppcshop-seal status -sb                   # ## main...origin/main
 ```
 
 Alles grün: fertig. Sonst weiter mit der [Fehlersuche](fehlersuche.md).
