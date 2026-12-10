@@ -11,7 +11,7 @@
 | `index.html` | Liste aller Siegel (auch unter `https://www.ppcshop.online/siegel/`) | derselbe Lauf |
 | `schluessel/<id>.oeffentlich.json` | öffentliche Schlüssel der Signier-VM | von Hand, bei jedem Schlüsselwechsel |
 
-Der Lauf schreibt nur neue Dateien und ändert nie eine bestehende. Die Git-Historie ist damit eine zweite, öffentliche Kette: ein Siegel, das hier einmal stand, kann nicht unbemerkt verschwinden.
+Der Lauf legt Siegel und Zeitstempel nur neu an und ändert oder löscht nie eine bestehende Datei; einzig `index.html` wird bei jedem Lauf neu geschrieben. Die Git-Historie ist damit eine zweite, öffentliche Kette: ein Siegel, das hier einmal stand, kann nicht unbemerkt verschwinden.
 
 ## Prüfen
 
@@ -30,6 +30,16 @@ openssl ts -verify -in siegel/siegel-000001.tsr -token_in -digest <siegel-hash h
 ```
 
 `<siegel-hash>` ist SHA-256 über `"PPC-SIEGEL" 0x00 0x01` und den Siegelkörper in RFC-8785-Form; er steht im nächsten Siegel als `vorgaenger` und auf der Seite `index.html`.
+
+## Versionierung
+
+Die Versionsnummer in `VERSION` beschreibt **Aufbau, Dateiformate und Beschreibung dieses Repositorys**, nicht die einzelnen Siegel. Sie folgt [Semantic Versioning](https://semver.org/lang/de/):
+
+- **MAJOR**: Änderung, mit der alte Prüfprogramme neue Siegel nicht mehr prüfen können (z. B. neue Formatversion im Siegelkörper, anderes Signaturverfahren).
+- **MINOR**: neue Dateien oder Angaben, die bestehende Prüfungen nicht stören (z. B. erstmals Zeitstempel `.tsr`, neuer Schlüssel nach Wechsel).
+- **PATCH**: nur Beschreibung, Korrekturen an Texten.
+
+Jede Version bekommt einen Git-Tag `vX.Y.Z` und einen Eintrag in [`CHANGELOG.md`](CHANGELOG.md). Die täglichen Siegel-Commits ändern die Version nicht.
 
 ## Verfahren
 
