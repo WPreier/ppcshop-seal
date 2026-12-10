@@ -1,6 +1,6 @@
 # Installation ab frischem Debian 13
 
-Diese Anleitung richtet einen Server ein, der die öffentlichen Siegel aus diesem Repository unter `https://www.ppcshop.online/siegel/` ausliefert. Ausgangspunkt ist ein frisch installiertes **Debian 13 „trixie“** mit nichts als dem Basissystem (bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge“ gewählt).
+Diese Anleitung richtet einen Server ein, der die öffentlichen Siegel aus diesem Repository unter `https://www.ppcshop.online/seal/` ausliefert. Ausgangspunkt ist ein frisch installiertes **Debian 13 „trixie“** mit nichts als dem Basissystem (bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge“ gewählt).
 
 Verwandte Dokumente: [Neustart](neustart.md) · [Fehlersuche](fehlersuche.md) · Verfahren und täglicher Lauf: PPCShop `docs/betrieb-siegel.md`.
 
@@ -20,13 +20,13 @@ Verwandte Dokumente: [Neustart](neustart.md) · [Fehlersuche](fehlersuche.md) ·
 ## 1. Überblick und Varianten
 
 ```text
-GitHub: WPreier/ppcshop-siegel  (täglicher Siegellauf pusht um ca. 02:15)
+GitHub: WPreier/ppcshop-seal  (täglicher Siegellauf pusht um ca. 02:15)
           │  git fetch + merge --ff-only, alle 15 Minuten (systemd-Timer)
           ▼
-/srv/ppcshop-siegel   (Klon, nur lesend ausgeliefert)
+/srv/ppcshop-seal   (Klon, nur lesend ausgeliefert)
           │
           ▼
-Webserver ──► https://www.ppcshop.online/siegel/
+Webserver ──► https://www.ppcshop.online/seal/
 ```
 
 Der Webserver liefert nur statische Dateien aus. Er schreibt nie in das Repository und hat keinen Schreibzugang zu GitHub. Der Abgleich holt nur „vorwärts“ (`--ff-only`): Würde jemand die Historie auf GitHub umschreiben, bleibt der Server auf dem alten Stand und der Abgleich meldet einen Fehler (siehe [Fehlersuche](fehlersuche.md#6-abgleich-mit-github)).
@@ -35,7 +35,7 @@ Der Webserver liefert nur statische Dateien aus. Er schreibt nie in das Reposito
 |---|---|---|---|
 | **A nginx** | nginx | certbot (HTTP-01) | einfachster Weg, Standard |
 | **B Apache** | Apache | certbot (HTTP-01) | wenn auf dem Host schon Apache-Wissen/-Werkzeuge da sind |
-| **C sedat** | [sedat](https://github.com/WPreier/sedat) (Reverse-Proxy in Rust, PPC) | sedat selbst, ACME DNS-01 | Zielbild laut PPCShop (`stufe-0.md`: Seite `/siegel/` mit dem ersten sedat-Dienst); sedat liefert keine Dateien aus, daher läuft nginx oder Apache **nur auf 127.0.0.1** dahinter |
+| **C sedat** | [sedat](https://github.com/WPreier/sedat) (Reverse-Proxy in Rust, PPC) | sedat selbst, ACME DNS-01 | Zielbild laut PPCShop (`stufe-0.md`: Seite `/seal/` mit dem ersten sedat-Dienst); sedat liefert keine Dateien aus, daher läuft nginx oder Apache **nur auf 127.0.0.1** dahinter |
 
 Pro Server genau **eine** Variante. Abschnitt 3 ist für alle gleich, danach nur den Abschnitt der gewählten Variante.
 
@@ -72,8 +72,8 @@ Wurde bei der Installation ein root-Passwort gesetzt, ist `sudo` nicht installie
 su -
 apt update
 apt install -y sudo
-adduser wolfgang            # eigener Admin-Benutzer, falls noch keiner existiert
-usermod -aG sudo wolfgang
+adduser seal                # eigener Admin-Benutzer, falls noch keiner existiert
+usermod -aG sudo seal
 exit
 ```
 
@@ -117,7 +117,7 @@ Wurde dabei ein neuer Kernel installiert: `sudo systemctl reboot` (Ablauf siehe 
 ### 3.3 Hostname, Zeitzone, Uhrzeit
 
 ```bash
-sudo hostnamectl set-hostname siegel-web
+sudo hostnamectl set-hostname seal-web
 sudo timedatectl set-timezone Europe/Vienna
 sudo apt install -y systemd-timesyncd
 sudo timedatectl set-ntp true
@@ -131,7 +131,7 @@ Eine richtige Uhr ist Pflicht: TLS-Zertifikate und die Zeiten in den Logs hänge
 Vorher den eigenen öffentlichen SSH-Schlüssel hinterlegen (vom eigenen Rechner aus):
 
 ```bash
-ssh-copy-id wolfgang@<server>
+ssh-copy-id seal@<server>
 ```
 
 In einer **zweiten** Sitzung prüfen, dass die Anmeldung mit Schlüssel klappt. Erst dann:
@@ -194,14 +194,14 @@ Wichtig: Die SSH-Sitzung offen lassen und in einer zweiten Sitzung testen, ob ma
 
 ### 3.7 Siegel-Repository holen
 
-Ein eigener Systembenutzer `siegel` besitzt den Klon; der Webserver liest nur.
+Ein eigener Systembenutzer `seal-sync` besitzt den Klon; der Webserver liest nur.
 
 ```bash
-sudo useradd --system --home-dir /srv/ppcshop-siegel --no-create-home \
-    --shell /usr/sbin/nologin siegel
-sudo install -d -o siegel -g siegel -m 0755 /srv/ppcshop-siegel
-sudo -u siegel git clone https://github.com/WPreier/ppcshop-siegel.git /srv/ppcshop-siegel
-sudo -u siegel git -C /srv/ppcshop-siegel log --oneline -3
+sudo useradd --system --home-dir /srv/ppcshop-seal --no-create-home \
+    --shell /usr/sbin/nologin seal-sync
+sudo install -d -o seal-sync -g seal-sync -m 0755 /srv/ppcshop-seal
+sudo -u seal-sync git clone https://github.com/WPreier/ppcshop-seal.git /srv/ppcshop-seal
+sudo -u seal-sync git -C /srv/ppcshop-seal log --oneline -3
 ```
 
 Das Repository ist öffentlich; für das Lesen braucht es keinen Schlüssel. Dateien sind danach `0644`, Ordner `0755`, also für den Webserver lesbar.
@@ -209,30 +209,30 @@ Das Repository ist öffentlich; für das Lesen braucht es keinen Schlüssel. Dat
 ### 3.8 Abgleich mit GitHub (systemd-Timer)
 
 ```bash
-sudo tee /etc/systemd/system/ppcshop-siegel-abgleich.service >/dev/null <<'EOF'
+sudo tee /etc/systemd/system/ppcshop-seal-abgleich.service >/dev/null <<'EOF'
 [Unit]
-Description=ppcshop-siegel: neue Siegel von GitHub holen
-Documentation=https://github.com/WPreier/ppcshop-siegel/blob/main/docs/installation.md
+Description=ppcshop-seal: neue Siegel von GitHub holen
+Documentation=https://github.com/WPreier/ppcshop-seal/blob/main/docs/installation.md
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=oneshot
-User=siegel
-Group=siegel
-WorkingDirectory=/srv/ppcshop-siegel
+User=seal-sync
+Group=seal-sync
+WorkingDirectory=/srv/ppcshop-seal
 ExecStart=/usr/bin/git fetch --quiet origin main
 ExecStart=/usr/bin/git merge --ff-only --quiet origin/main
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadWritePaths=/srv/ppcshop-siegel
+ReadWritePaths=/srv/ppcshop-seal
 EOF
 
-sudo tee /etc/systemd/system/ppcshop-siegel-abgleich.timer >/dev/null <<'EOF'
+sudo tee /etc/systemd/system/ppcshop-seal-abgleich.timer >/dev/null <<'EOF'
 [Unit]
-Description=ppcshop-siegel: Abgleich alle 15 Minuten
+Description=ppcshop-seal: Abgleich alle 15 Minuten
 
 [Timer]
 OnBootSec=2min
@@ -245,10 +245,10 @@ WantedBy=timers.target
 EOF
 
 sudo systemctl daemon-reload
-sudo systemctl enable --now ppcshop-siegel-abgleich.timer
-sudo systemctl start ppcshop-siegel-abgleich.service
-systemctl status ppcshop-siegel-abgleich.service --no-pager
-systemctl list-timers ppcshop-siegel-abgleich.timer
+sudo systemctl enable --now ppcshop-seal-abgleich.timer
+sudo systemctl start ppcshop-seal-abgleich.service
+systemctl status ppcshop-seal-abgleich.service --no-pager
+systemctl list-timers ppcshop-seal-abgleich.timer
 ```
 
 Der tägliche Siegellauf pusht um ca. 02:15 Wiener Zeit; spätestens 15 Minuten danach ist das neue Siegel auf dem Server.
@@ -272,10 +272,10 @@ EOF
 ### 4.2 Seite einrichten
 
 ```bash
-sudo tee /etc/nginx/sites-available/ppcshop-siegel >/dev/null <<'EOF'
-# ppcshop-siegel: statische Siegel unter /siegel/
+sudo tee /etc/nginx/sites-available/ppcshop-seal >/dev/null <<'EOF'
+# ppcshop-seal: statische Siegel unter /seal/
 # Siegel und Zeitstempel ändern sich nie -> lange cachen; index.html immer neu prüfen.
-map $uri $siegel_cache {
+map $uri $seal_cache {
     ~\.(json|tsr)$   "public, max-age=31536000, immutable";
     default          "no-cache";
 }
@@ -291,15 +291,15 @@ server {
     }
 
     location = / {
-        return 302 /siegel/;
+        return 302 /seal/;
     }
 
-    location = /siegel {
-        return 301 /siegel/;
+    location = /seal {
+        return 301 /seal/;
     }
 
-    location /siegel/ {
-        alias /srv/ppcshop-siegel/;
+    location /seal/ {
+        alias /srv/ppcshop-seal/;
         index index.html;
         autoindex off;
 
@@ -313,28 +313,28 @@ server {
         charset utf-8;
         charset_types application/json text/plain;
 
-        add_header Cache-Control $siegel_cache always;
+        add_header Cache-Control $seal_cache always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
         add_header Content-Security-Policy "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
     }
 
-    access_log /var/log/nginx/ppcshop-siegel.access.log;
-    error_log  /var/log/nginx/ppcshop-siegel.error.log;
+    access_log /var/log/nginx/ppcshop-seal.access.log;
+    error_log  /var/log/nginx/ppcshop-seal.error.log;
 }
 EOF
-sudo ln -s /etc/nginx/sites-available/ppcshop-siegel /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/ppcshop-seal /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
 Prüfen (noch ohne TLS):
 
 ```bash
-curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1/siegel/README.md
-curl -s  -o /dev/null -w '%{http_code}\n' -H 'Host: www.ppcshop.online' http://127.0.0.1/siegel/.git/config   # 404
+curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1/seal/README.md
+curl -s  -o /dev/null -w '%{http_code}\n' -H 'Host: www.ppcshop.online' http://127.0.0.1/seal/.git/config   # 404
 ```
 
-Hinweis: Solange der Shop noch keine Siegel erzeugt (Stufe 0), gibt es kein `index.html`; `/siegel/` antwortet dann mit **403** oder **404**. Das ist erwartet.
+Hinweis: Solange der Shop noch keine Siegel erzeugt (Stufe 0), gibt es kein `index.html`; `/seal/` antwortet dann mit **403** oder **404**. Das ist erwartet.
 
 ### 4.3 TLS mit Let's Encrypt
 
@@ -352,18 +352,18 @@ sudo certbot renew --dry-run
 
 ### 4.4 HTTP/2 und HSTS (nach erfolgreichem TLS)
 
-In `/etc/nginx/sites-available/ppcshop-siegel` im von certbot angelegten `server`-Block mit `listen 443 ssl` ergänzen:
+In `/etc/nginx/sites-available/ppcshop-seal` im von certbot angelegten `server`-Block mit `listen 443 ssl` ergänzen:
 
 ```nginx
     http2 on;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 ```
 
-Achtung: Weil `location /siegel/` eigene `add_header` setzt, gelten Header aus dem `server`-Block dort nicht. Die HSTS-Zeile daher **zusätzlich** in `location /siegel/` eintragen. Dann:
+Achtung: Weil `location /seal/` eigene `add_header` setzt, gelten Header aus dem `server`-Block dort nicht. Die HSTS-Zeile daher **zusätzlich** in `location /seal/` eintragen. Dann:
 
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
-curl -sI https://www.ppcshop.online/siegel/README.md
+curl -sI https://www.ppcshop.online/seal/README.md
 ```
 
 Weiter mit [7. Abnahme](#7-abnahme).
@@ -385,19 +385,19 @@ sudo sed -i 's/^ServerTokens .*/ServerTokens Prod/; s/^ServerSignature .*/Server
 ### 5.2 Seite einrichten
 
 ```bash
-sudo tee /etc/apache2/sites-available/ppcshop-siegel.conf >/dev/null <<'EOF'
-# ppcshop-siegel: statische Siegel unter /siegel/
+sudo tee /etc/apache2/sites-available/ppcshop-seal.conf >/dev/null <<'EOF'
+# ppcshop-seal: statische Siegel unter /seal/
 <VirtualHost *:80>
     ServerName www.ppcshop.online
     DocumentRoot /var/www/html
 
-    RedirectMatch 302 ^/$ /siegel/
-    RedirectMatch 301 ^/siegel$ /siegel/
+    RedirectMatch 302 ^/$ /seal/
+    RedirectMatch 301 ^/seal$ /seal/
     # Versteckte Dateien (.git, .gitattributes, ...) nie ausliefern
     RedirectMatch 404 "/\.(?!well-known/)"
 
-    Alias /siegel/ /srv/ppcshop-siegel/
-    <Directory /srv/ppcshop-siegel>
+    Alias /seal/ /srv/ppcshop-seal/
+    <Directory /srv/ppcshop-seal>
         Options -Indexes -FollowSymLinks
         AllowOverride None
         Require all granted
@@ -418,22 +418,22 @@ sudo tee /etc/apache2/sites-available/ppcshop-siegel.conf >/dev/null <<'EOF'
         </FilesMatch>
     </Directory>
 
-    ErrorLog  ${APACHE_LOG_DIR}/ppcshop-siegel.error.log
-    CustomLog ${APACHE_LOG_DIR}/ppcshop-siegel.access.log combined
+    ErrorLog  ${APACHE_LOG_DIR}/ppcshop-seal.error.log
+    CustomLog ${APACHE_LOG_DIR}/ppcshop-seal.access.log combined
 </VirtualHost>
 EOF
-sudo a2ensite ppcshop-siegel
+sudo a2ensite ppcshop-seal
 sudo apachectl configtest && sudo systemctl reload apache2
 ```
 
 Prüfen (noch ohne TLS):
 
 ```bash
-curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1/siegel/README.md
-curl -s  -o /dev/null -w '%{http_code}\n' -H 'Host: www.ppcshop.online' http://127.0.0.1/siegel/.git/config   # 404
+curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1/seal/README.md
+curl -s  -o /dev/null -w '%{http_code}\n' -H 'Host: www.ppcshop.online' http://127.0.0.1/seal/.git/config   # 404
 ```
 
-Solange es kein `index.html` gibt (Stufe 0), antwortet `/siegel/` mit **403**. Das ist erwartet.
+Solange es kein `index.html` gibt (Stufe 0), antwortet `/seal/` mit **403**. Das ist erwartet.
 
 ### 5.3 TLS mit Let's Encrypt
 
@@ -444,7 +444,7 @@ systemctl list-timers certbot.timer
 sudo certbot renew --dry-run
 ```
 
-certbot legt `/etc/apache2/sites-available/ppcshop-siegel-le-ssl.conf` an und leitet HTTP auf HTTPS um.
+certbot legt `/etc/apache2/sites-available/ppcshop-seal-le-ssl.conf` an und leitet HTTP auf HTTPS um.
 
 ### 5.4 HTTP/2 und HSTS (nach erfolgreichem TLS)
 
@@ -452,7 +452,7 @@ certbot legt `/etc/apache2/sites-available/ppcshop-siegel-le-ssl.conf` an und le
 sudo a2enmod http2
 ```
 
-In `/etc/apache2/sites-available/ppcshop-siegel-le-ssl.conf` innerhalb von `<VirtualHost *:443>` ergänzen:
+In `/etc/apache2/sites-available/ppcshop-seal-le-ssl.conf` innerhalb von `<VirtualHost *:443>` ergänzen:
 
 ```apache
     Protocols h2 http/1.1
@@ -461,7 +461,7 @@ In `/etc/apache2/sites-available/ppcshop-siegel-le-ssl.conf` innerhalb von `<Vir
 
 ```bash
 sudo apachectl configtest && sudo systemctl reload apache2
-curl -sI https://www.ppcshop.online/siegel/README.md
+curl -sI https://www.ppcshop.online/seal/README.md
 ```
 
 HTTP/2 braucht das MPM `event` (Debian-Standard, solange kein mod_php installiert ist): `apachectl -V | grep -i mpm`.
@@ -476,7 +476,7 @@ Weiter mit [7. Abnahme](#7-abnahme).
 Internet ──TCP 443/80──► sedat (TLS, ACME DNS-01, Limits, Sperren, Sicherheits-Header)
                            │ PROXY Protocol v2, http://127.0.0.1:9080
                            ▼
-                         nginx (oder Apache) nur auf 127.0.0.1:9080 ──► /srv/ppcshop-siegel
+                         nginx (oder Apache) nur auf 127.0.0.1:9080 ──► /srv/ppcshop-seal
 ```
 
 sedat ist ein Reverse-Proxy und liefert selbst keine Dateien aus. Deshalb läuft ein schlanker nginx (6.1a) **oder** Apache (6.1b) nur auf der Loopback-Adresse. sedat schickt standardmäßig einen PROXY-Protocol-v2-Kopf mit der echten Client-Adresse voran; das Backend muss ihn erwarten (sonst siehe [Fehlersuche](fehlersuche.md#8-variante-c-sedat)).
@@ -490,9 +490,9 @@ sudo apt install -y nginx
 sudo rm -f /etc/nginx/sites-enabled/default          # sonst belegt nginx Port 80
 echo 'server_tokens off;' | sudo tee /etc/nginx/conf.d/00-haertung.conf >/dev/null
 
-sudo tee /etc/nginx/sites-available/ppcshop-siegel >/dev/null <<'EOF'
+sudo tee /etc/nginx/sites-available/ppcshop-seal >/dev/null <<'EOF'
 # Backend für sedat: nur Loopback, PROXY Protocol v2 von sedat
-map $uri $siegel_cache {
+map $uri $seal_cache {
     ~\.(json|tsr)$   "public, max-age=31536000, immutable";
     default          "no-cache";
 }
@@ -505,11 +505,11 @@ server {
     real_ip_header proxy_protocol;
 
     location ~ /\. { return 404; }
-    location = /        { return 302 /siegel/; }
-    location = /siegel  { return 301 /siegel/; }
+    location = /        { return 302 /seal/; }
+    location = /seal  { return 301 /seal/; }
 
-    location /siegel/ {
-        alias /srv/ppcshop-siegel/;
+    location /seal/ {
+        alias /srv/ppcshop-seal/;
         index index.html;
         autoindex off;
         types {
@@ -522,14 +522,14 @@ server {
         charset utf-8;
         charset_types application/json text/plain;
         # Sicherheits-Header setzt sedat ([security_headers]); hier nur Cache
-        add_header Cache-Control $siegel_cache always;
+        add_header Cache-Control $seal_cache always;
     }
 
-    access_log /var/log/nginx/ppcshop-siegel.access.log;
-    error_log  /var/log/nginx/ppcshop-siegel.error.log;
+    access_log /var/log/nginx/ppcshop-seal.access.log;
+    error_log  /var/log/nginx/ppcshop-seal.error.log;
 }
 EOF
-sudo ln -s /etc/nginx/sites-available/ppcshop-siegel /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/ppcshop-seal /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 sudo ss -tlnp | grep -E ':(80|443|9080)\b'           # nur 127.0.0.1:9080 von nginx
 ```
@@ -545,18 +545,18 @@ sudo sed -i 's/^ServerTokens .*/ServerTokens Prod/; s/^ServerSignature .*/Server
 # Apache nur auf Loopback 9080 (nicht 80/443)
 printf 'Listen 127.0.0.1:9080\n' | sudo tee /etc/apache2/ports.conf >/dev/null
 
-sudo tee /etc/apache2/sites-available/ppcshop-siegel.conf >/dev/null <<'EOF'
+sudo tee /etc/apache2/sites-available/ppcshop-seal.conf >/dev/null <<'EOF'
 <VirtualHost 127.0.0.1:9080>
     ServerName www.ppcshop.online
     DocumentRoot /var/www/html
     RemoteIPProxyProtocol On
 
-    RedirectMatch 302 ^/$ /siegel/
-    RedirectMatch 301 ^/siegel$ /siegel/
+    RedirectMatch 302 ^/$ /seal/
+    RedirectMatch 301 ^/seal$ /seal/
     RedirectMatch 404 "/\.(?!well-known/)"
 
-    Alias /siegel/ /srv/ppcshop-siegel/
-    <Directory /srv/ppcshop-siegel>
+    Alias /seal/ /srv/ppcshop-seal/
+    <Directory /srv/ppcshop-seal>
         Options -Indexes -FollowSymLinks
         AllowOverride None
         Require all granted
@@ -571,16 +571,16 @@ sudo tee /etc/apache2/sites-available/ppcshop-siegel.conf >/dev/null <<'EOF'
         </FilesMatch>
     </Directory>
 
-    ErrorLog  ${APACHE_LOG_DIR}/ppcshop-siegel.error.log
-    CustomLog ${APACHE_LOG_DIR}/ppcshop-siegel.access.log combined
+    ErrorLog  ${APACHE_LOG_DIR}/ppcshop-seal.error.log
+    CustomLog ${APACHE_LOG_DIR}/ppcshop-seal.access.log combined
 </VirtualHost>
 EOF
-sudo a2ensite ppcshop-siegel
+sudo a2ensite ppcshop-seal
 sudo apachectl configtest && sudo systemctl restart apache2
 sudo ss -tlnp | grep -E ':(80|443|9080)\b'           # nur 127.0.0.1:9080 von apache2
 ```
 
-Mit PROXY Protocol kann man das Backend nicht mehr direkt mit `curl` testen (es erwartet den PROXY-Kopf). Getestet wird über sedat (6.6). Für einen Direkttest: `curl --haproxy-protocol -H 'Host: www.ppcshop.online' http://127.0.0.1:9080/siegel/README.md` (curl sendet PROXY v1, nginx und Apache verstehen beide Versionen).
+Mit PROXY Protocol kann man das Backend nicht mehr direkt mit `curl` testen (es erwartet den PROXY-Kopf). Getestet wird über sedat (6.6). Für einen Direkttest: `curl --haproxy-protocol -H 'Host: www.ppcshop.online' http://127.0.0.1:9080/seal/README.md` (curl sendet PROXY v1, nginx und Apache verstehen beide Versionen).
 
 ### 6.2 Werkzeuge zum Bauen
 
@@ -732,7 +732,7 @@ sudo ss -tlnp | grep sedat                # :443, :80, 127.0.0.1:8080
 Rauchtest über den lokalen Klartext-Listener (geht durch sedat zum Backend):
 
 ```bash
-curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1:8080/siegel/README.md
+curl -sI -H 'Host: www.ppcshop.online' http://127.0.0.1:8080/seal/README.md
 echo health   | sudo socat - UNIX-CONNECT:/run/sedat/admin.sock
 echo ready    | sudo socat - UNIX-CONNECT:/run/sedat/admin.sock
 echo selftest | sudo socat - UNIX-CONNECT:/run/sedat/admin.sock
@@ -798,11 +798,11 @@ Von einem **anderen** Rechner aus (nicht vom Server selbst):
 
 ```bash
 # HTTP leitet auf HTTPS um
-curl -sI http://www.ppcshop.online/siegel/ | head -3
+curl -sI http://www.ppcshop.online/seal/ | head -3
 # HTTPS antwortet, Zertifikat gültig (kein -k nötig)
-curl -sI https://www.ppcshop.online/siegel/README.md
+curl -sI https://www.ppcshop.online/seal/README.md
 # Versteckte Dateien gesperrt -> 404
-curl -s -o /dev/null -w '%{http_code}\n' https://www.ppcshop.online/siegel/.git/config
+curl -s -o /dev/null -w '%{http_code}\n' https://www.ppcshop.online/seal/.git/config
 # Zertifikat und Laufzeit
 echo | openssl s_client -connect www.ppcshop.online:443 -servername www.ppcshop.online 2>/dev/null \
   | openssl x509 -noout -subject -issuer -dates
@@ -812,8 +812,8 @@ Auf dem Server:
 
 ```bash
 systemctl --failed                                  # leer
-systemctl list-timers ppcshop-siegel-abgleich.timer # nächster Lauf geplant
-sudo -u siegel git -C /srv/ppcshop-siegel status -sb   # "## main...origin/main", keine Änderungen
+systemctl list-timers ppcshop-seal-abgleich.timer # nächster Lauf geplant
+sudo -u seal-sync git -C /srv/ppcshop-seal status -sb   # "## main...origin/main", keine Änderungen
 ```
 
 Checkliste:
@@ -821,12 +821,12 @@ Checkliste:
 - [ ] DNS zeigt auf den Server
 - [ ] Firewall aktiv, SSH nur mit Schlüssel
 - [ ] Abgleich-Timer läuft, letzter Lauf erfolgreich
-- [ ] `https://www.ppcshop.online/siegel/` erreichbar (Stufe 0: 403/404 bis zum ersten `index.html`)
+- [ ] `https://www.ppcshop.online/seal/` erreichbar (Stufe 0: 403/404 bis zum ersten `index.html`)
 - [ ] `.git` nicht erreichbar (404)
 - [ ] Zertifikat gültig, Erneuerung eingerichtet (certbot.timer bzw. sedat ACME)
 - [ ] Neustart einmal geprobt ([Neustart](neustart.md))
 
-Sobald Siegel da sind, zusätzlich: Seite zeigt die Liste, `siegel/siegel-000001.json` lädt mit `Content-Type: application/json`, `.tsr` mit `application/timestamp-reply`.
+Sobald Siegel da sind, zusätzlich: Seite zeigt die Liste, `seal/seal-000001.json` lädt mit `Content-Type: application/json`, `.tsr` mit `application/timestamp-reply`.
 
 ---
 
@@ -834,12 +834,12 @@ Sobald Siegel da sind, zusätzlich: Seite zeigt die Liste, `siegel/siegel-000001
 
 | Pfad | Zweck | Variante |
 |---|---|---|
-| `/srv/ppcshop-siegel/` | Klon des Repositorys (Eigentümer `siegel`) | alle |
-| `/etc/systemd/system/ppcshop-siegel-abgleich.{service,timer}` | Abgleich mit GitHub alle 15 min | alle |
+| `/srv/ppcshop-seal/` | Klon des Repositorys (Eigentümer `seal-sync`) | alle |
+| `/etc/systemd/system/ppcshop-seal-abgleich.{service,timer}` | Abgleich mit GitHub alle 15 min | alle |
 | `/etc/nftables.conf` | Firewall | alle |
 | `/etc/ssh/sshd_config.d/10-haertung.conf` | SSH-Härtung | alle |
-| `/etc/nginx/sites-available/ppcshop-siegel` | Seite (öffentlich bzw. Backend 127.0.0.1:9080) | A, C |
-| `/etc/apache2/sites-available/ppcshop-siegel.conf` (+ `-le-ssl.conf`) | Seite | B, C |
+| `/etc/nginx/sites-available/ppcshop-seal` | Seite (öffentlich bzw. Backend 127.0.0.1:9080) | A, C |
+| `/etc/apache2/sites-available/ppcshop-seal.conf` (+ `-le-ssl.conf`) | Seite | B, C |
 | `/etc/letsencrypt/` | Zertifikate von certbot | A, B |
 | `/opt/sedat/` | Quellcode und Bau von sedat | C |
 | `/usr/local/bin/sedat` | Programm | C |
@@ -851,7 +851,7 @@ Sobald Siegel da sind, zusätzlich: Seite zeigt die Liste, `siegel/siegel-000001
 | Dienst | A | B | C |
 |---|---|---|---|
 | `nftables` | ✓ | ✓ | ✓ |
-| `ppcshop-siegel-abgleich.timer` | ✓ | ✓ | ✓ |
+| `ppcshop-seal-abgleich.timer` | ✓ | ✓ | ✓ |
 | `nginx` | ✓ (80/443) | – | ✓ (nur 127.0.0.1:9080) oder Apache |
 | `apache2` | – | ✓ (80/443) | oder ✓ (nur 127.0.0.1:9080) |
 | `certbot.timer` | ✓ | ✓ | – |

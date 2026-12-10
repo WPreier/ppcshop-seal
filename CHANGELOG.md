@@ -6,6 +6,21 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.3.0] – 2026-12-10
+
+Umbenennung „siegel“ → „seal“ in allen technischen Namen (vor dem ersten Siegel, Stufe 0).
+
+### Geändert
+- Repository-Name in der Doku: `ppcshop-siegel` → `ppcshop-seal` (GitHub-URLs, Klon `/srv/ppcshop-seal`, systemd-Units `ppcshop-seal-abgleich.*`, nginx-/Apache-Seiten und Logdateien).
+- Ordner `siegel/` → `seal/`, Dateinamen `siegel-NNNNNN.json/.tsr` → `seal-NNNNNN.json/.tsr`.
+- Web-Pfad `https://www.ppcshop.online/siegel/` → `/seal/`, Hostname `siegel-web` → `seal-web`.
+- Admin-Benutzer in der Installation: `wolfgang` → `seal`.
+- Systembenutzer, dem der Klon gehört: `siegel` → `seal-sync` (eigener Name, damit er nicht mit dem Admin-Benutzer `seal` zusammenfällt).
+
+### Unverändert
+- Namen, die PPCShop festlegt: `siegel-taeglich.sh`, `ppc-verify siegel`, Unit `ppc-siegel`, `docs/betrieb-siegel.md` und die Domänentrennung `"PPC-SIEGEL"` im Siegel-Hash.
+- Deutscher Fließtext („Siegel“, „Tagessiegel“).
+
 ## [0.2.0] – 2026-12-10
 
 ### Hinzugefügt
@@ -34,7 +49,8 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-siegel/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/WPreier/ppcshop-siegel/releases/tag/v0.1.0
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/WPreier/ppcshop-seal/releases/tag/v0.1.0

@@ -13,14 +13,14 @@ Bei Problemen: [Fehlersuche](fehlersuche.md).
 | 3 | `ssh` | alle | |
 | 4 | `nginx` bzw. `apache2` | A, B, C | in C nur auf 127.0.0.1:9080 |
 | 5 | `sedat` | C | `After=network-online.target`, `Restart=on-failure` |
-| 6 | `ppcshop-siegel-abgleich.timer` | alle | erster Abgleich 2 Minuten nach dem Start, holt verpasste Läufe nach (`Persistent=true`) |
+| 6 | `ppcshop-seal-abgleich.timer` | alle | erster Abgleich 2 Minuten nach dem Start, holt verpasste Läufe nach (`Persistent=true`) |
 | 6 | `certbot.timer` | A, B | Zertifikatserneuerung |
 | 6 | `apt-daily-upgrade.timer` | alle | Sicherheitsupdates |
 
 Alle sind mit `systemctl enable` eingetragen; nach einem Neustart ist keine Handarbeit nötig. Prüfen, dass das so ist:
 
 ```bash
-systemctl is-enabled nftables ssh ppcshop-siegel-abgleich.timer
+systemctl is-enabled nftables ssh ppcshop-seal-abgleich.timer
 systemctl is-enabled nginx      # Variante A, C (mit nginx)
 systemctl is-enabled apache2    # Variante B, C (mit Apache)
 systemctl is-enabled sedat      # Variante C
@@ -57,7 +57,7 @@ echo ready  | sudo socat - UNIX-CONNECT:/run/sedat/admin.sock    # ERR not_ready
 sudo nginx -t
 sudo systemctl restart nginx
 systemctl status nginx --no-pager
-curl -sI https://www.ppcshop.online/siegel/README.md | head -1
+curl -sI https://www.ppcshop.online/seal/README.md | head -1
 ```
 
 ### Variante B (Apache)
@@ -66,7 +66,7 @@ curl -sI https://www.ppcshop.online/siegel/README.md | head -1
 sudo apachectl configtest
 sudo systemctl restart apache2
 systemctl status apache2 --no-pager
-curl -sI https://www.ppcshop.online/siegel/README.md | head -1
+curl -sI https://www.ppcshop.online/seal/README.md | head -1
 ```
 
 ### Variante C (sedat + Backend)
@@ -91,8 +91,8 @@ Hinweis: Nach einem Restart von sedat sind die temporären IP-Sperren (Bans) weg
 ### Abgleich mit GitHub sofort ausführen
 
 ```bash
-sudo systemctl start ppcshop-siegel-abgleich.service
-journalctl -u ppcshop-siegel-abgleich.service -n 20 --no-pager
+sudo systemctl start ppcshop-seal-abgleich.service
+journalctl -u ppcshop-seal-abgleich.service -n 20 --no-pager
 ```
 
 ## 4. Rechner neu starten
@@ -116,7 +116,7 @@ Nicht zwischen **02:00 und 02:45 Wiener Zeit**: Um 02:15 pusht der tägliche Sie
 ```bash
 # 1. Vorher: Stand festhalten
 systemctl --failed
-sudo -u siegel git -C /srv/ppcshop-siegel log --oneline -1
+sudo -u seal-sync git -C /srv/ppcshop-seal log --oneline -1
 
 # 2. Optional Konfiguration prüfen, damit nach dem Start nichts hängen bleibt
 sudo nginx -t                    # A, C mit nginx
@@ -161,8 +161,8 @@ Dienste und Seite:
 
 ```bash
 systemctl status nginx --no-pager      # bzw. apache2 / sedat
-systemctl list-timers ppcshop-siegel-abgleich.timer certbot.timer
-curl -sI https://www.ppcshop.online/siegel/README.md | head -1     # HTTP/2 200 bzw. HTTP/1.1 200
+systemctl list-timers ppcshop-seal-abgleich.timer certbot.timer
+curl -sI https://www.ppcshop.online/seal/README.md | head -1     # HTTP/2 200 bzw. HTTP/1.1 200
 ```
 
 Nur Variante C zusätzlich:
@@ -177,8 +177,8 @@ echo selftest | sudo socat - UNIX-CONNECT:/run/sedat/admin.sock
 Nach spätestens etwa 3 Minuten:
 
 ```bash
-journalctl -u ppcshop-siegel-abgleich.service -b --no-pager | tail -5   # erfolgreicher Lauf seit Boot
-sudo -u siegel git -C /srv/ppcshop-siegel status -sb                   # ## main...origin/main
+journalctl -u ppcshop-seal-abgleich.service -b --no-pager | tail -5   # erfolgreicher Lauf seit Boot
+sudo -u seal-sync git -C /srv/ppcshop-seal status -sb                   # ## main...origin/main
 ```
 
 Alles grün: fertig. Sonst weiter mit der [Fehlersuche](fehlersuche.md).

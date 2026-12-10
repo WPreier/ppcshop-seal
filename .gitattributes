@@ -1,6 +1,6 @@
 # Siegel, Zeitstempel und Schlüssel byte-genau speichern:
 # keine Zeilenende- oder Zeichensatz-Umwandlung, sonst stimmen Hashes und Signaturen nicht.
-siegel/**      -text
+seal/**      -text
 schluessel/*.oeffentlich.json -text
 *.tsr          binary
 
