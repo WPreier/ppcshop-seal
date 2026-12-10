@@ -6,6 +6,13 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.1.1] – 2026-12-10
+
+### Hinzugefügt
+- `LICENSE`: Apache License 2.0.
+- `NOTICE` mit Copyright und Herstellerangaben (Wolfgang Preier, Pilgersdorf).
+- README: Abschnitt „Lizenz und Hersteller“.
+
 ## [0.1.0] – 2026-12-10
 
 Stufe 0: Repository vorbereitet, noch keine Siegel.
@@ -19,5 +26,6 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/WPreier/ppcshop-siegel/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/WPreier/ppcshop-siegel/releases/tag/v0.1.0

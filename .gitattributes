@@ -8,3 +8,5 @@ schluessel/*.oeffentlich.json -text
 *.md           text eol=lf
 VERSION        text eol=lf
 .gitattributes text eol=lf
+LICENSE        text eol=lf
+NOTICE         text eol=lf

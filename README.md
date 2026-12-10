@@ -46,3 +46,9 @@ Jede Version bekommt einen Git-Tag `vX.Y.Z` und einen Eintrag in [`CHANGELOG.md`
 Format, Schlüssel und Ablauf: PPCShop `docs/betrieb-siegel.md` und `docs/schnittstellen/`; Plan: ShopPlan Kap. 06.
 
 Solange der Shop nicht in Betrieb ist (Stufe 0), ist dieses Repository leer bis auf diese Beschreibung.
+
+## Lizenz und Hersteller
+
+Lizenziert unter der [Apache License 2.0](LICENSE); Herstellerangaben in [`NOTICE`](NOTICE).
+
+Hersteller: Wolfgang Preier, Penguin Power Communication, Sportplatzgasse 3, 7441 Pilgersdorf, Österreich · <https://www.ppc.at> · preier@ppc.at · +43 664 8585826
