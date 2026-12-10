@@ -11,7 +11,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 Abgleich von Dokumentation und Repository-Stand, nur Korrekturen an Texten.
 
 ### Behoben
-- Git-Tags `v0.2.0` und `v0.3.0` fehlten auf GitHub, obwohl das README je Version einen Tag zusagt; dadurch liefen die Vergleichslinks in diesem Changelog ins Leere. Tags nachgetragen (auf den jeweiligen Versions-Commits), ebenso `v0.3.1`.
+- Git-Tags `v0.2.0` und `v0.3.0` fehlten auf GitHub, obwohl das README je Version einen Tag zusagt; dadurch liefen die Vergleichslinks in diesem Changelog ins Leere. Die Tags sind auf den jeweiligen Versions-Commits (`642325c`, `37c9caf`) nachzutragen, `v0.3.1` nach dem Zusammenführen auf `main`.
 - `docs/installation.md`: Antwort von `/seal/` in Stufe 0 einheitlich mit **403** angegeben (vorher teils „403 oder 404“; nginx und Apache liefern ohne `index.html` und ohne Verzeichnisliste 403, wie in `docs/fehlersuche.md` beschrieben).
 - `docs/installation.md`, Übersicht der Dateien: `ppcshop-seal-le-ssl.conf` gehört nur zu Variante B (certbot), nicht zu C; `/etc/apache2/ports.conf` für Variante C mit Apache ergänzt.
 - Ausrichtung von Kommentaren und Konfigurationszeilen, die bei der Umbenennung in 0.3.0 verrutscht war.
