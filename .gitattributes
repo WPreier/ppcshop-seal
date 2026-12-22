@@ -10,3 +10,4 @@ VERSION        text eol=lf
 .gitattributes text eol=lf
 LICENSE        text eol=lf
 NOTICE         text eol=lf
+web/**         text eol=lf

@@ -1,5 +1,7 @@
 # Fehlersuche
 
+**Deutsch** · [English](../en/docs/fehlersuche.md)
+
 Systematische Fehlersuche für den Siegel-Webserver aus der [Installation](installation.md) (Varianten A nginx, B Apache, C sedat). Vorgehen: von außen nach innen, Schicht für Schicht. Zum geordneten Neustart: [Neustart](neustart.md).
 
 ## Inhalt

@@ -1,0 +1,32 @@
+{
+  "name": "Lietuvių",
+  "titel": "Žurnalo antspaudai",
+  "absatz_inhalt": "Parduotuvės žurnalas antspauduojamas kiekvieną dieną. Antspaude yra įvykių intervalas, paskutinio įvykio maišos reikšmė ir Merkle šaknis, apskaičiuota iš visų apskaitos dokumentų maišos reikšmių. Jame nėra verslo duomenų.",
+  "absatz_signatur": "Kiekvienas antspaudas pasirašytas du kartus: Ed25519 ir ML-DSA-65 (FIPS 204). Abu parašai turi galioti.",
+  "absatz_zeitstempel": "Kai bus pasirinktas teikėjas, ir kvalifikuota laiko žyma pagal eIDAS (RFC 3161) patvirtins, kada antspaudas egzistavo.",
+  "liste_titel": "Antspaudų sąrašas",
+  "liste_text": "Sąrašas atnaujinamas kiekvieną dieną ir yra vokiečių kalba. Jis atsiranda, kai tik yra pirmasis antspaudas.",
+  "liste_link": "Atidaryti sąrašą",
+  "spalten_titel": "Sąrašo stulpeliai",
+  "spalten_liste": "Sąraše (vokiškai)",
+  "spalten_bedeutung": "Reikšmė",
+  "spalten": [
+    "Nr.",
+    "Sukurta (UTC)",
+    "Įvykiai",
+    "Apskaitos dokumentai",
+    "Paskutinė maišos reikšmė",
+    "Antspaudo maišos reikšmė",
+    "Raktas",
+    "Laiko žyma"
+  ],
+  "pruefen_titel": "Patikrinkite patys",
+  "pruefen_text": "Kas turi sąskaitą faktūrą, apskaitos paketą ar žurnalo kopiją, gali atvirojo kodo programa ppc-verify ir viešaisiais raktais įrodyti, kad nuo antspaudavimo niekas nepakeista.",
+  "schluessel": "Viešieji raktai",
+  "dokumentation": "Dokumentacija (anglų kalba)",
+  "quelltext": "Pirminis kodas „GitHub“",
+  "sprachen": "Pasirinkti kalbą",
+  "hinweis": "Šis tekstas išverstas mašininiu būdu ir jo dar neperžiūrėjo gimtakalbis. Pirmenybė teikiama versijai vokiečių kalba.",
+  "sprung": "Pereiti prie turinio",
+  "hersteller": "Gamintojas"
+}

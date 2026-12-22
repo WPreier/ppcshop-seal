@@ -1,0 +1,32 @@
+{
+  "name": "Dansk",
+  "titel": "Journalens segl",
+  "absatz_inhalt": "Butikkens journal forsegles hver dag. Seglet indeholder hændelsernes interval, hashværdien af den sidste hændelse og en Merkle-rod beregnet over hashværdierne af alle bilag. Det indeholder ingen forretningsdata.",
+  "absatz_signatur": "Hvert segl er signeret to gange, med Ed25519 og med ML-DSA-65 (FIPS 204). Begge signaturer skal være gyldige.",
+  "absatz_zeitstempel": "Så snart udbyderen er valgt, bekræfter også et kvalificeret tidsstempel efter eIDAS (RFC 3161), hvornår seglet fandtes.",
+  "liste_titel": "Liste over segl",
+  "liste_text": "Listen opdateres hver dag og er på tysk. Den vises, så snart det første segl findes.",
+  "liste_link": "Åbn listen",
+  "spalten_titel": "Listens kolonner",
+  "spalten_liste": "På listen (tysk)",
+  "spalten_bedeutung": "Betydning",
+  "spalten": [
+    "Nr.",
+    "Oprettet (UTC)",
+    "Hændelser",
+    "Bilag",
+    "Sidste hashværdi",
+    "Seglets hashværdi",
+    "Nøgle",
+    "Tidsstempel"
+  ],
+  "pruefen_titel": "Kontrollér selv",
+  "pruefen_text": "Den, der har en faktura, en regnskabspakke eller en kopi af journalen, kan med open source-programmet ppc-verify og de offentlige nøgler bevise, at indholdet ikke er ændret siden forseglingen.",
+  "schluessel": "Offentlige nøgler",
+  "dokumentation": "Dokumentation (på engelsk)",
+  "quelltext": "Kildekode på GitHub",
+  "sprachen": "Vælg sprog",
+  "hinweis": "Denne tekst er maskinoversat og endnu ikke gennemgået af en person med dansk som modersmål. Den tyske version er gældende.",
+  "sprung": "Gå til indholdet",
+  "hersteller": "Producent"
+}

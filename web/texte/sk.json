@@ -1,0 +1,32 @@
+{
+  "name": "Slovenčina",
+  "titel": "Pečate denníka",
+  "absatz_inhalt": "Denník obchodu sa každý deň pečatí. Pečať obsahuje rozsah udalostí, hash poslednej udalosti a Merkleov koreň vypočítaný z hashov všetkých dokladov. Neobsahuje žiadne obchodné údaje.",
+  "absatz_signatur": "Každá pečať je podpísaná dvakrát, pomocou Ed25519 a ML-DSA-65 (FIPS 204). Oba podpisy musia byť platné.",
+  "absatz_zeitstempel": "Keď bude vybraný poskytovateľ, potvrdí aj kvalifikovaná časová pečiatka podľa eIDAS (RFC 3161), kedy pečať existovala.",
+  "liste_titel": "Zoznam pečatí",
+  "liste_text": "Zoznam sa aktualizuje denne a je v nemčine. Objaví sa, keď bude existovať prvá pečať.",
+  "liste_link": "Otvoriť zoznam",
+  "spalten_titel": "Stĺpce zoznamu",
+  "spalten_liste": "V zozname (po nemecky)",
+  "spalten_bedeutung": "Význam",
+  "spalten": [
+    "Č.",
+    "Vytvorené (UTC)",
+    "Udalosti",
+    "Doklady",
+    "Posledný hash",
+    "Hash pečate",
+    "Kľúč",
+    "Časová pečiatka"
+  ],
+  "pruefen_titel": "Overte si to sami",
+  "pruefen_text": "Kto má faktúru, účtovný balík alebo kópiu denníka, môže pomocou open source programu ppc-verify a verejných kľúčov preukázať, že sa od zapečatenia nezmenili.",
+  "schluessel": "Verejné kľúče",
+  "dokumentation": "Dokumentácia (po anglicky)",
+  "quelltext": "Zdrojový kód na GitHube",
+  "sprachen": "Zvoliť jazyk",
+  "hinweis": "Tento text bol preložený strojovo a rodený hovoriaci ho zatiaľ neskontroloval. Rozhodujúce je nemecké znenie.",
+  "sprung": "Prejsť na obsah",
+  "hersteller": "Výrobca"
+}

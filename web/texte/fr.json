@@ -1,0 +1,32 @@
+{
+  "name": "Français",
+  "titel": "Sceaux du journal",
+  "absatz_inhalt": "Chaque jour, le journal de la boutique est scellé. Le sceau contient la plage des événements, le hachage du dernier événement et une racine de Merkle calculée sur les hachages de toutes les pièces comptables. Il ne contient aucune donnée commerciale.",
+  "absatz_signatur": "Chaque sceau est signé deux fois, avec Ed25519 et avec ML-DSA-65 (FIPS 204). Les deux signatures doivent être valides.",
+  "absatz_zeitstempel": "Dès que le prestataire aura été choisi, un horodatage qualifié au sens du règlement eIDAS (RFC 3161) confirmera également à quel moment le sceau existait.",
+  "liste_titel": "Liste des sceaux",
+  "liste_text": "La liste est mise à jour chaque jour et est en allemand. Elle apparaît dès que le premier sceau existe.",
+  "liste_link": "Ouvrir la liste",
+  "spalten_titel": "Colonnes de la liste",
+  "spalten_liste": "Dans la liste (allemand)",
+  "spalten_bedeutung": "Signification",
+  "spalten": [
+    "N°",
+    "Créé (UTC)",
+    "Événements",
+    "Pièces comptables",
+    "Dernier hachage",
+    "Hachage du sceau",
+    "Clé",
+    "Horodatage"
+  ],
+  "pruefen_titel": "Vérifier soi-même",
+  "pruefen_text": "Toute personne disposant d'une facture, d'un dossier comptable ou d'une copie du journal peut prouver, avec le programme libre ppc-verify et les clés publiques, que le document n'a pas été modifié depuis le scellement.",
+  "schluessel": "Clés publiques",
+  "dokumentation": "Documentation (en anglais)",
+  "quelltext": "Code source sur GitHub",
+  "sprachen": "Choisir la langue",
+  "hinweis": "Ce texte a été traduit automatiquement et n'a pas encore été relu par un locuteur natif. La version allemande fait foi.",
+  "sprung": "Aller au contenu",
+  "hersteller": "Fabricant"
+}

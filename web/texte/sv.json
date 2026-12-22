@@ -1,0 +1,32 @@
+{
+  "name": "Svenska",
+  "titel": "Journalens sigill",
+  "absatz_inhalt": "Butikens journal förseglas varje dag. Sigillet innehåller händelsernas intervall, den sista händelsens hashvärde och en Merkle-rot beräknad på hashvärdena för alla verifikationer. Det innehåller inga affärsuppgifter.",
+  "absatz_signatur": "Varje sigill är signerat två gånger, med Ed25519 och med ML-DSA-65 (FIPS 204). Båda signaturerna måste vara giltiga.",
+  "absatz_zeitstempel": "Så snart leverantören har valts bekräftar även en kvalificerad tidsstämpel enligt eIDAS (RFC 3161) när sigillet fanns.",
+  "liste_titel": "Lista över sigill",
+  "liste_text": "Listan uppdateras varje dag och är på tyska. Den visas så snart det första sigillet finns.",
+  "liste_link": "Öppna listan",
+  "spalten_titel": "Listans kolumner",
+  "spalten_liste": "I listan (tyska)",
+  "spalten_bedeutung": "Betydelse",
+  "spalten": [
+    "Nr",
+    "Skapat (UTC)",
+    "Händelser",
+    "Verifikationer",
+    "Sista hashvärdet",
+    "Sigillets hashvärde",
+    "Nyckel",
+    "Tidsstämpel"
+  ],
+  "pruefen_titel": "Kontrollera själv",
+  "pruefen_text": "Den som har en faktura, ett bokföringspaket eller en kopia av journalen kan med det öppna programmet ppc-verify och de offentliga nycklarna visa att innehållet inte har ändrats sedan förseglingen.",
+  "schluessel": "Offentliga nycklar",
+  "dokumentation": "Dokumentation (på engelska)",
+  "quelltext": "Källkod på GitHub",
+  "sprachen": "Välj språk",
+  "hinweis": "Den här texten är maskinöversatt och har ännu inte granskats av någon med svenska som modersmål. Den tyska versionen gäller.",
+  "sprung": "Hoppa till innehållet",
+  "hersteller": "Tillverkare"
+}

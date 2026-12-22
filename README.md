@@ -1,5 +1,7 @@
 # ppcshop-seal
 
+**Deutsch** · [English](en/README.md)
+
 Öffentliche Siegel des Journals von **PPCShop** (Penguin Power Communication, Ing. Wolfgang Preier). Jeder kann hier ohne Zugang zum Shop prüfen, dass im Journal nachträglich nichts geändert, gelöscht oder eingefügt wurde (ShopPlan Kap. 06, Prüfung JOU-05).
 
 ## Was hier liegt
@@ -11,6 +13,8 @@
 | `index.html` | Liste aller Siegel (auch unter `https://www.ppcshop.online/seal/`) | derselbe Lauf |
 | `schluessel/<id>.oeffentlich.json` | öffentliche Schlüssel der Signier-VM | von Hand, bei jedem Schlüsselwechsel |
 | `docs/` | Anleitungen für den Webserver (siehe unten) | von Hand |
+| `en/` | englische Fassung aller Dokumente, gleiche Pfade | von Hand |
+| `web/` | Erklärseite zu den Siegeln in 22 Sprachen (siehe „Sprachen“) | `web/bauen.py` |
 | `VERSION`, `CHANGELOG.md` | Versionsnummer und Änderungen an Aufbau und Beschreibung (siehe „Versionierung“) | von Hand |
 | `LICENSE`, `NOTICE` | Lizenz und Herstellerangaben | von Hand |
 
@@ -46,13 +50,28 @@ Anleitungen für den Server, der dieses Repository unter `https://www.ppcshop.on
 | [`docs/neustart.md`](docs/neustart.md) | Reload oder Restart, Reihenfolge der Dienste, Rechner neu starten, Prüfung danach |
 | [`docs/fehlersuche.md`](docs/fehlersuche.md) | Schnellcheck, DNS, Firewall, Dienste, TLS, Abgleich, HTTP-Fehlercodes, sedat, Logs |
 
+## Sprachen
+
+Maßgeblich ist Deutsch. Alle Dokumente gibt es auch auf Englisch unter [`en/`](en/README.md).
+
+Die öffentliche Erklärseite liegt unter `https://www.ppcshop.online/seal/web/` (Quelle: [`web/`](web/index.html)) in 22 Sprachen: Deutsch, Englisch, Dänisch, Estnisch, Finnisch, Französisch, Galicisch, Italienisch, Katalanisch, Kroatisch, Lettisch, Litauisch, Niederländisch, Polnisch, Portugiesisch, Rumänisch, Schwedisch, Slowakisch, Slowenisch, Spanisch, Tschechisch und Ungarisch. Auswahl: Amtssprachen der EU mit mehr als 1 Million Muttersprachlern ohne Griechisch und Bulgarisch, dazu Katalanisch und Galicisch. Die Übersetzungen sind maschinell erstellt und noch nicht von Muttersprachlern geprüft; das steht auch auf den Seiten.
+
+Die Liste der Siegel selbst (`index.html`) erzeugt PPCShop, derzeit nur auf Deutsch. Die Erklärseiten verlinken sie und übersetzen die Spaltenüberschriften.
+
+```sh
+python3 web/bauen.py             # Seiten nach einer Textänderung neu bauen
+python3 web/bauen.py --pruefen   # Texte, Seiten, Sprachpaare und Links prüfen
+```
+
+Texte ändern: `web/texte/<code>.json`, dann neu bauen. Neue Sprache: eine Textdatei `web/texte/<code>.json` mit denselben Schlüsseln wie `de.json` anlegen, dann neu bauen; Umschalter und Sprachauswahl kommen von selbst dazu. Wer ein deutsches Dokument ändert, zieht die Fassung unter `en/` mit.
+
 ## Versionierung
 
 Die Versionsnummer in `VERSION` beschreibt **Aufbau, Dateiformate und Beschreibung dieses Repositorys**, nicht die einzelnen Siegel. Sie folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 - **MAJOR**: Änderung, mit der alte Prüfprogramme neue Siegel nicht mehr prüfen können (z. B. neue Formatversion im Siegelkörper, anderes Signaturverfahren).
 - **MINOR**: neue Dateien oder Angaben, die bestehende Prüfungen nicht stören (z. B. erstmals Zeitstempel `.tsr`, neuer Schlüssel nach Wechsel).
-- **PATCH**: nur Beschreibung, Korrekturen an Texten.
+- **PATCH**: nur Beschreibung, Korrekturen an Texten, Übersetzungen und Erklärseiten.
 
 Jede Version bekommt einen Git-Tag `vX.Y.Z` und einen Eintrag in [`CHANGELOG.md`](CHANGELOG.md). Die täglichen Siegel-Commits ändern die Version nicht.
 

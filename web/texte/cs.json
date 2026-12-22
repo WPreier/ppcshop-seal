@@ -1,0 +1,32 @@
+{
+  "name": "Čeština",
+  "titel": "Pečeti deníku",
+  "absatz_inhalt": "Deník obchodu se každý den pečetí. Pečeť obsahuje rozsah událostí, hash poslední události a Merkleův kořen vypočtený z hashů všech dokladů. Neobsahuje žádné obchodní údaje.",
+  "absatz_signatur": "Každá pečeť je podepsána dvakrát, pomocí Ed25519 a ML-DSA-65 (FIPS 204). Oba podpisy musí být platné.",
+  "absatz_zeitstempel": "Jakmile bude vybrán poskytovatel, potvrdí také kvalifikované časové razítko podle eIDAS (RFC 3161), kdy pečeť existovala.",
+  "liste_titel": "Seznam pečetí",
+  "liste_text": "Seznam se aktualizuje denně a je v němčině. Objeví se, jakmile bude existovat první pečeť.",
+  "liste_link": "Otevřít seznam",
+  "spalten_titel": "Sloupce seznamu",
+  "spalten_liste": "V seznamu (německy)",
+  "spalten_bedeutung": "Význam",
+  "spalten": [
+    "Č.",
+    "Vytvořeno (UTC)",
+    "Události",
+    "Doklady",
+    "Poslední hash",
+    "Hash pečeti",
+    "Klíč",
+    "Časové razítko"
+  ],
+  "pruefen_titel": "Ověřte si to sami",
+  "pruefen_text": "Kdo má fakturu, účetní balíček nebo kopii deníku, může pomocí open source programu ppc-verify a veřejných klíčů prokázat, že se od zapečetění nezměnily.",
+  "schluessel": "Veřejné klíče",
+  "dokumentation": "Dokumentace (anglicky)",
+  "quelltext": "Zdrojový kód na GitHubu",
+  "sprachen": "Zvolit jazyk",
+  "hinweis": "Tento text byl přeložen strojově a rodilý mluvčí jej dosud nezkontroloval. Rozhodující je německé znění.",
+  "sprung": "Přejít k obsahu",
+  "hersteller": "Výrobce"
+}

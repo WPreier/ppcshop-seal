@@ -1,5 +1,7 @@
 # Neustart: Dienste und Rechner
 
+**Deutsch** · [English](../en/docs/neustart.md)
+
 Wie der Siegel-Webserver geordnet neu gestartet wird, was beim Hochfahren automatisch passiert und wie man danach prüft, dass alles wieder läuft. Gilt für alle drei Varianten aus der [Installation](installation.md) (A nginx, B Apache, C sedat).
 
 Bei Problemen: [Fehlersuche](fehlersuche.md).

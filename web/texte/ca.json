@@ -1,0 +1,32 @@
+{
+  "name": "Català",
+  "titel": "Segells del diari",
+  "absatz_inhalt": "Cada dia se segella el diari de la botiga. El segell conté l'interval d'esdeveniments, el hash de l'últim esdeveniment i una arrel de Merkle calculada sobre els hashos de tots els comprovants. No conté dades comercials.",
+  "absatz_signatur": "Cada segell està signat dues vegades, amb Ed25519 i amb ML-DSA-65 (FIPS 204). Totes dues signatures han de ser vàlides.",
+  "absatz_zeitstempel": "Tan bon punt s'hagi triat el proveïdor, un segell de temps qualificat conforme a eIDAS (RFC 3161) confirmarà també quan existia el segell.",
+  "liste_titel": "Llista de segells",
+  "liste_text": "La llista s'actualitza cada dia i és en alemany. Apareix tan bon punt existeix el primer segell.",
+  "liste_link": "Obre la llista",
+  "spalten_titel": "Columnes de la llista",
+  "spalten_liste": "A la llista (alemany)",
+  "spalten_bedeutung": "Significat",
+  "spalten": [
+    "Núm.",
+    "Creat (UTC)",
+    "Esdeveniments",
+    "Comprovants",
+    "Últim hash",
+    "Hash del segell",
+    "Clau",
+    "Segell de temps"
+  ],
+  "pruefen_titel": "Comproveu-ho vosaltres mateixos",
+  "pruefen_text": "Qui tingui una factura, un paquet comptable o una còpia del diari pot demostrar, amb el programa de codi obert ppc-verify i les claus públiques, que no s'ha modificat des que es va segellar.",
+  "schluessel": "Claus públiques",
+  "dokumentation": "Documentació (en anglès)",
+  "quelltext": "Codi font a GitHub",
+  "sprachen": "Trieu la llengua",
+  "hinweis": "Aquest text s'ha traduït automàticament i encara no l'ha revisat cap parlant nadiu. Preval la versió alemanya.",
+  "sprung": "Ves al contingut",
+  "hersteller": "Fabricant"
+}

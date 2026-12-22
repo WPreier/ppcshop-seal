@@ -1,0 +1,32 @@
+{
+  "name": "Slovenščina",
+  "titel": "Pečati dnevnika",
+  "absatz_inhalt": "Dnevnik trgovine se vsak dan zapečati. Pečat vsebuje obseg dogodkov, zgoščeno vrednost zadnjega dogodka in Merklov koren, izračunan iz zgoščenih vrednosti vseh knjigovodskih listin. Ne vsebuje poslovnih podatkov.",
+  "absatz_signatur": "Vsak pečat je podpisan dvakrat, z Ed25519 in z ML-DSA-65 (FIPS 204). Oba podpisa morata biti veljavna.",
+  "absatz_zeitstempel": "Ko bo izbran ponudnik, bo tudi kvalificirani časovni žig po uredbi eIDAS (RFC 3161) potrdil, kdaj je pečat obstajal.",
+  "liste_titel": "Seznam pečatov",
+  "liste_text": "Seznam se posodablja vsak dan in je v nemščini. Prikaže se, ko obstaja prvi pečat.",
+  "liste_link": "Odpri seznam",
+  "spalten_titel": "Stolpci seznama",
+  "spalten_liste": "Na seznamu (nemško)",
+  "spalten_bedeutung": "Pomen",
+  "spalten": [
+    "Št.",
+    "Ustvarjeno (UTC)",
+    "Dogodki",
+    "Knjigovodske listine",
+    "Zadnja zgoščena vrednost",
+    "Zgoščena vrednost pečata",
+    "Ključ",
+    "Časovni žig"
+  ],
+  "pruefen_titel": "Preverite sami",
+  "pruefen_text": "Kdor ima račun, računovodski paket ali kopijo dnevnika, lahko z odprtokodnim programom ppc-verify in javnimi ključi dokaže, da se od zapečatenja niso spremenili.",
+  "schluessel": "Javni ključi",
+  "dokumentation": "Dokumentacija (v angleščini)",
+  "quelltext": "Izvorna koda na GitHubu",
+  "sprachen": "Izberite jezik",
+  "hinweis": "To besedilo je strojno prevedeno in ga materni govorec še ni pregledal. Velja nemška različica.",
+  "sprung": "Preskoči na vsebino",
+  "hersteller": "Proizvajalec"
+}

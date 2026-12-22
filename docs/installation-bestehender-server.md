@@ -1,5 +1,7 @@
 # Installation auf einem bestehenden Server
 
+**Deutsch** · [English](../en/docs/installation-bestehender-server.md)
+
 Diese Prozedur bringt die öffentlichen Siegel unter `https://www.ppcshop.online/seal/` auf einen Server, **auf dem schon etwas läuft**: ein Webserver mit anderen Seiten, eine eingerichtete Firewall, vorhandene Zertifikate, Benutzer und SSH-Zugang. Sie fügt nur hinzu, was für die Siegel nötig ist, und lässt alles Bestehende stehen.
 
 Für einen frisch installierten Server gilt stattdessen [Installation ab frischem Debian 13](installation.md). Diese Prozedur verweist für gleiche Schritte dorthin.
