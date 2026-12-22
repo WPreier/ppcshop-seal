@@ -1,0 +1,32 @@
+{
+  "name": "Latviešu",
+  "titel": "Žurnāla zīmogi",
+  "absatz_inhalt": "Veikala žurnāls tiek aizzīmogots katru dienu. Zīmogs satur notikumu diapazonu, pēdējā notikuma jaucējvērtību un Merkla sakni, kas aprēķināta no visu attaisnojuma dokumentu jaucējvērtībām. Tas nesatur komercdatus.",
+  "absatz_signatur": "Katrs zīmogs ir parakstīts divreiz, ar Ed25519 un ar ML-DSA-65 (FIPS 204). Abiem parakstiem jābūt derīgiem.",
+  "absatz_zeitstempel": "Tiklīdz būs izvēlēts pakalpojuma sniedzējs, arī kvalificēts laika zīmogs saskaņā ar eIDAS (RFC 3161) apliecinās, kad zīmogs pastāvēja.",
+  "liste_titel": "Zīmogu saraksts",
+  "liste_text": "Saraksts tiek atjaunināts katru dienu un ir vācu valodā. Tas parādās, tiklīdz pastāv pirmais zīmogs.",
+  "liste_link": "Atvērt sarakstu",
+  "spalten_titel": "Saraksta kolonnas",
+  "spalten_liste": "Sarakstā (vāciski)",
+  "spalten_bedeutung": "Nozīme",
+  "spalten": [
+    "Nr.",
+    "Izveidots (UTC)",
+    "Notikumi",
+    "Attaisnojuma dokumenti",
+    "Pēdējā jaucējvērtība",
+    "Zīmoga jaucējvērtība",
+    "Atslēga",
+    "Laika zīmogs"
+  ],
+  "pruefen_titel": "Pārbaudiet paši",
+  "pruefen_text": "Ikviens, kam ir rēķins, grāmatvedības pakete vai žurnāla kopija, ar atvērtā pirmkoda programmu ppc-verify un publiskajām atslēgām var pierādīt, ka kopš aizzīmogošanas nekas nav mainīts.",
+  "schluessel": "Publiskās atslēgas",
+  "dokumentation": "Dokumentācija (angļu valodā)",
+  "quelltext": "Pirmkods vietnē GitHub",
+  "sprachen": "Izvēlēties valodu",
+  "hinweis": "Šis teksts ir mašīntulkots, un to vēl nav pārbaudījis cilvēks, kuram latviešu valoda ir dzimtā. Noteicošā ir versija vācu valodā.",
+  "sprung": "Pāriet uz saturu",
+  "hersteller": "Ražotājs"
+}

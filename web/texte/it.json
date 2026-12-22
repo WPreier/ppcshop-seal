@@ -1,0 +1,32 @@
+{
+  "name": "Italiano",
+  "titel": "Sigilli del giornale",
+  "absatz_inhalt": "Ogni giorno il giornale del negozio viene sigillato. Il sigillo contiene l'intervallo degli eventi, l'hash dell'ultimo evento e una radice di Merkle calcolata sugli hash di tutti i documenti contabili. Non contiene dati aziendali.",
+  "absatz_signatur": "Ogni sigillo è firmato due volte, con Ed25519 e con ML-DSA-65 (FIPS 204). Entrambe le firme devono essere valide.",
+  "absatz_zeitstempel": "Non appena sarà scelto il fornitore, anche una marca temporale qualificata ai sensi di eIDAS (RFC 3161) confermerà quando il sigillo esisteva.",
+  "liste_titel": "Elenco dei sigilli",
+  "liste_text": "L'elenco viene aggiornato ogni giorno ed è in tedesco. Compare non appena esiste il primo sigillo.",
+  "liste_link": "Apri l'elenco",
+  "spalten_titel": "Colonne dell'elenco",
+  "spalten_liste": "Nell'elenco (tedesco)",
+  "spalten_bedeutung": "Significato",
+  "spalten": [
+    "N.",
+    "Creato (UTC)",
+    "Eventi",
+    "Documenti contabili",
+    "Ultimo hash",
+    "Hash del sigillo",
+    "Chiave",
+    "Marca temporale"
+  ],
+  "pruefen_titel": "Verificare di persona",
+  "pruefen_text": "Chi possiede una fattura, un pacchetto contabile o una copia del giornale può dimostrare, con il programma open source ppc-verify e le chiavi pubbliche, che il documento non è stato modificato dopo il sigillo.",
+  "schluessel": "Chiavi pubbliche",
+  "dokumentation": "Documentazione (in inglese)",
+  "quelltext": "Codice sorgente su GitHub",
+  "sprachen": "Scegli la lingua",
+  "hinweis": "Questo testo è stato tradotto automaticamente e non è ancora stato rivisto da una persona madrelingua. Fa fede la versione tedesca.",
+  "sprung": "Vai al contenuto",
+  "hersteller": "Produttore"
+}

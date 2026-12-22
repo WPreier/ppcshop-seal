@@ -1,5 +1,7 @@
 # Installation ab frischem Debian 13
 
+**Deutsch** · [English](../en/docs/installation.md)
+
 Diese Anleitung richtet einen Server ein, der die öffentlichen Siegel aus diesem Repository unter `https://www.ppcshop.online/seal/` ausliefert. Ausgangspunkt ist ein frisch installiertes **Debian 13 „trixie“** mit nichts als dem Basissystem (bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge“ gewählt).
 
 Verwandte Dokumente: [Installation auf einem bestehenden Server](installation-bestehender-server.md) · [Neustart](neustart.md) · [Fehlersuche](fehlersuche.md) · Verfahren und täglicher Lauf: PPCShop `docs/betrieb-siegel.md`.

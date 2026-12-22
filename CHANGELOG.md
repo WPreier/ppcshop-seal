@@ -1,10 +1,23 @@
 # Changelog
 
+**Deutsch** · [English](en/CHANGELOG.md)
+
 Alle nennenswerten Änderungen an Aufbau, Format und Beschreibung dieses Repositorys stehen hier. Die täglichen Siegel selbst werden **nicht** eingetragen: ihre Historie ist die Git-Historie und die Liste in `index.html`.
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/) (siehe Abschnitt „Versionierung“ im README).
 
 ## [Unreleased]
+
+## [0.4.2] – 2026-12-23
+
+### Hinzugefügt
+- `en/`: englische Fassung aller Dokumente (README, CHANGELOG, `schluessel/README.md` und alle Anleitungen unter `docs/`), gegenseitig verlinkt. Befehle und Konfigurationen sind gleich, nur Kommentare und Platzhalter sind übersetzt.
+- `web/`: Erklärseite zu den Siegeln in 22 Sprachen mit Sprachauswahl und Umschalter (EU-Amtssprachen mit mehr als 1 Million Muttersprachlern ohne Griechisch und Bulgarisch, dazu Katalanisch und Galicisch). Nur HTML und CSS, kein JavaScript. Maschinell übersetzt, noch nicht von Muttersprachlern geprüft.
+- `web/bauen.py`: baut die Seiten aus `web/texte/<code>.json` und prüft mit `--pruefen` Texte, Seiten, Sprachpaare und Links.
+- README: Abschnitt „Sprachen“.
+
+### Geändert
+- `.gitattributes`: Zeilenende LF auch für `web/`.
 
 ## [0.4.1] – 2026-12-10
 
@@ -80,7 +93,8 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.0...v0.3.1

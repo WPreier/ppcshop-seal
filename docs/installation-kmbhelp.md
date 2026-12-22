@@ -1,5 +1,7 @@
 # Installation auf kmbhelp
 
+**Deutsch** · [English](../en/docs/installation-kmbhelp.md)
+
 Ablauf Schritt für Schritt, um die Siegel auf dem bestehenden Server **kmbhelp** unter `https://www.ppcshop.online/seal/` auszuliefern. Grundlage ist die allgemeine Prozedur [Installation auf einem bestehenden Server](installation-bestehender-server.md); hier ist sie auf kmbhelp zugeschnitten und auf einer Seite zusammengefasst.
 
 **Annahmen über kmbhelp** (aus der KMBHelp-Betriebsdoku): Debian 13, **nginx** vorn mit certbot-Zertifikaten, Firewall **ufw**, KMBHelp selbst unter `/opt/kmbhelp`. Schritt 1 prüft das. Weicht etwas ab, in der allgemeinen Prozedur beim passenden Fall weitermachen (Abschnitt 3 dort).

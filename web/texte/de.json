@@ -1,0 +1,32 @@
+{
+  "name": "Deutsch",
+  "titel": "Siegel des Journals",
+  "absatz_inhalt": "Jeden Tag wird das Journal des Shops versiegelt. Das Siegel enthält den Bereich der Ereignisse, den Hash des letzten Ereignisses und eine Merkle-Wurzel über die Hashes aller Belege. Es enthält keine Geschäftsdaten.",
+  "absatz_signatur": "Jedes Siegel ist doppelt signiert, mit Ed25519 und mit ML-DSA-65 (FIPS 204). Beide Signaturen müssen gültig sein.",
+  "absatz_zeitstempel": "Sobald der Anbieter feststeht, bestätigt zusätzlich ein qualifizierter Zeitstempel nach eIDAS (RFC 3161), wann das Siegel vorlag.",
+  "liste_titel": "Liste der Siegel",
+  "liste_text": "Die Liste wird täglich aktualisiert und ist auf Deutsch. Sie erscheint, sobald das erste Siegel vorliegt.",
+  "liste_link": "Liste öffnen",
+  "spalten_titel": "Spalten der Liste",
+  "spalten_liste": "In der Liste (Deutsch)",
+  "spalten_bedeutung": "Bedeutung",
+  "spalten": [
+    "Nr.",
+    "Erstellt (UTC)",
+    "Ereignisse",
+    "Belege",
+    "Letzter Hash",
+    "Siegel-Hash",
+    "Schlüssel",
+    "Zeitstempel"
+  ],
+  "pruefen_titel": "Selbst prüfen",
+  "pruefen_text": "Wer eine Rechnung, ein Buchhaltungspaket oder eine Kopie des Journals hat, kann mit dem quelloffenen Programm ppc-verify und den öffentlichen Schlüsseln nachweisen, dass sie seit dem Siegel nicht verändert wurde.",
+  "schluessel": "Öffentliche Schlüssel",
+  "dokumentation": "Dokumentation",
+  "quelltext": "Quelltext auf GitHub",
+  "sprachen": "Sprache wählen",
+  "hinweis": "",
+  "sprung": "Zum Inhalt springen",
+  "hersteller": "Hersteller"
+}

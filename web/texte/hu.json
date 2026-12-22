@@ -1,0 +1,32 @@
+{
+  "name": "Magyar",
+  "titel": "A napló pecsétjei",
+  "absatz_inhalt": "Az áruház naplóját minden nap lepecsételjük. A pecsét tartalmazza az események tartományát, az utolsó esemény hash-értékét és az összes bizonylat hash-értékéből számított Merkle-gyökeret. Üzleti adatokat nem tartalmaz.",
+  "absatz_signatur": "Minden pecsét kétszer van aláírva: Ed25519 és ML-DSA-65 (FIPS 204) eljárással. Mindkét aláírásnak érvényesnek kell lennie.",
+  "absatz_zeitstempel": "Amint kiválasztottuk a szolgáltatót, az eIDAS szerinti minősített időbélyeg (RFC 3161) is igazolja majd, hogy a pecsét mikor létezett.",
+  "liste_titel": "A pecsétek listája",
+  "liste_text": "A lista naponta frissül, és német nyelvű. Akkor jelenik meg, amikor az első pecsét elkészült.",
+  "liste_link": "Lista megnyitása",
+  "spalten_titel": "A lista oszlopai",
+  "spalten_liste": "A listában (németül)",
+  "spalten_bedeutung": "Jelentés",
+  "spalten": [
+    "Sorszám",
+    "Létrehozva (UTC)",
+    "Események",
+    "Bizonylatok",
+    "Utolsó hash",
+    "A pecsét hash-értéke",
+    "Kulcs",
+    "Időbélyeg"
+  ],
+  "pruefen_titel": "Ellenőrizze saját maga",
+  "pruefen_text": "Akinek van számlája, könyvelési csomagja vagy másolata a naplóról, a nyílt forráskódú ppc-verify programmal és a nyilvános kulcsokkal igazolhatja, hogy az a lepecsételés óta nem változott.",
+  "schluessel": "Nyilvános kulcsok",
+  "dokumentation": "Dokumentáció (angolul)",
+  "quelltext": "Forráskód a GitHubon",
+  "sprachen": "Nyelv kiválasztása",
+  "hinweis": "Ez a szöveg gépi fordítás, anyanyelvi beszélő még nem ellenőrizte. A német változat az irányadó.",
+  "sprung": "Ugrás a tartalomra",
+  "hersteller": "Gyártó"
+}

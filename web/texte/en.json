@@ -1,0 +1,32 @@
+{
+  "name": "English",
+  "titel": "Seals of the journal",
+  "absatz_inhalt": "Every day the shop's journal is sealed. The seal contains the range of events, the hash of the last event and a Merkle root over the hashes of all receipts. It contains no business data.",
+  "absatz_signatur": "Each seal is signed twice, with Ed25519 and with ML-DSA-65 (FIPS 204). Both signatures must be valid.",
+  "absatz_zeitstempel": "As soon as the provider has been chosen, a qualified timestamp under eIDAS (RFC 3161) will also confirm when the seal existed.",
+  "liste_titel": "List of seals",
+  "liste_text": "The list is updated every day and is in German. It appears as soon as the first seal exists.",
+  "liste_link": "Open the list",
+  "spalten_titel": "Columns of the list",
+  "spalten_liste": "In the list (German)",
+  "spalten_bedeutung": "Meaning",
+  "spalten": [
+    "No.",
+    "Created (UTC)",
+    "Events",
+    "Receipts",
+    "Last hash",
+    "Seal hash",
+    "Key",
+    "Timestamp"
+  ],
+  "pruefen_titel": "Check it yourself",
+  "pruefen_text": "Anyone who has an invoice, an accounting package or a copy of the journal can use the open-source program ppc-verify and the public keys to prove that it has not been changed since it was sealed.",
+  "schluessel": "Public keys",
+  "dokumentation": "Documentation",
+  "quelltext": "Source code on GitHub",
+  "sprachen": "Choose language",
+  "hinweis": "This text was translated by machine and has not yet been reviewed by a native speaker. The German version prevails.",
+  "sprung": "Skip to content",
+  "hersteller": "Manufacturer"
+}
