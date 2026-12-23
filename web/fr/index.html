@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -86,22 +84,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Chaque sceau est signé deux fois, avec Ed25519 et avec ML-DSA-65 (FIPS 204). Les deux signatures doivent être valides.</p>
 <p>Dès que le prestataire aura été choisi, un horodatage qualifié au sens du règlement eIDAS (RFC 3161) confirmera également à quel moment le sceau existait.</p>
 <h2>Liste des sceaux</h2>
-<p>La liste est mise à jour chaque jour et est en allemand. Elle apparaît dès que le premier sceau existe.</p>
-<p><a href="../../index.html" hreflang="de">Ouvrir la liste</a></p>
-<h2>Colonnes de la liste</h2>
-<table>
-<thead><tr><th scope="col">Dans la liste (allemand)</th><th scope="col">Signification</th></tr></thead>
-<tbody>
-<tr><th scope="row" lang="de">Nr.</th><td>N°</td></tr>
-<tr><th scope="row" lang="de">Erstellt (UTC)</th><td>Créé (UTC)</td></tr>
-<tr><th scope="row" lang="de">Ereignisse</th><td>Événements</td></tr>
-<tr><th scope="row" lang="de">Belege</th><td>Pièces comptables</td></tr>
-<tr><th scope="row" lang="de">Letzter Hash</th><td>Dernier hachage</td></tr>
-<tr><th scope="row" lang="de">Siegel-Hash</th><td>Hachage du sceau</td></tr>
-<tr><th scope="row" lang="de">Schlüssel</th><td>Clé</td></tr>
-<tr><th scope="row" lang="de">Zeitstempel</th><td>Horodatage</td></tr>
-</tbody>
-</table>
+<p>La liste est mise à jour chaque jour. Elle apparaît dès que le premier sceau existe.</p>
+<p><a href="../../index.fr.html">Ouvrir la liste</a></p>
 <h2>Vérifier soi-même</h2>
 <p>Toute personne disposant d&#x27;une facture, d&#x27;un dossier comptable ou d&#x27;une copie du journal peut prouver, avec le programme libre ppc-verify et les clés publiques, que le document n&#x27;a pas été modifié depuis le scellement.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>

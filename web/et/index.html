@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -86,22 +84,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Iga pitser on allkirjastatud kaks korda, Ed25519 ja ML-DSA-65 (FIPS 204) abil. Mõlemad allkirjad peavad olema kehtivad.</p>
 <p>Kui teenuseosutaja on valitud, kinnitab ka eIDAS-e kohane kvalifitseeritud ajatempel (RFC 3161), millal pitser olemas oli.</p>
 <h2>Pitserite loend</h2>
-<p>Loendit uuendatakse iga päev ja see on saksa keeles. See ilmub kohe, kui esimene pitser on olemas.</p>
-<p><a href="../../index.html" hreflang="de">Ava loend</a></p>
-<h2>Loendi veerud</h2>
-<table>
-<thead><tr><th scope="col">Loendis (saksa keeles)</th><th scope="col">Tähendus</th></tr></thead>
-<tbody>
-<tr><th scope="row" lang="de">Nr.</th><td>Nr</td></tr>
-<tr><th scope="row" lang="de">Erstellt (UTC)</th><td>Loodud (UTC)</td></tr>
-<tr><th scope="row" lang="de">Ereignisse</th><td>Sündmused</td></tr>
-<tr><th scope="row" lang="de">Belege</th><td>Algdokumendid</td></tr>
-<tr><th scope="row" lang="de">Letzter Hash</th><td>Viimane räsi</td></tr>
-<tr><th scope="row" lang="de">Siegel-Hash</th><td>Pitseri räsi</td></tr>
-<tr><th scope="row" lang="de">Schlüssel</th><td>Võti</td></tr>
-<tr><th scope="row" lang="de">Zeitstempel</th><td>Ajatempel</td></tr>
-</tbody>
-</table>
+<p>Loendit uuendatakse iga päev. See ilmub kohe, kui esimene pitser on olemas.</p>
+<p><a href="../../index.et.html">Ava loend</a></p>
 <h2>Kontrollige ise</h2>
 <p>Kellel on arve, raamatupidamispakett või päeviku koopia, saab avatud lähtekoodiga programmi ppc-verify ja avalike võtmete abil tõendada, et seda ei ole pärast pitseerimist muudetud.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>

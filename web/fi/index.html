@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -86,22 +84,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Jokainen sinetti on allekirjoitettu kahdesti, Ed25519- ja ML-DSA-65-menetelmällä (FIPS 204). Molempien allekirjoitusten on oltava kelvollisia.</p>
 <p>Kun palveluntarjoaja on valittu, myös eIDAS-asetuksen mukainen hyväksytty aikaleima (RFC 3161) vahvistaa, milloin sinetti oli olemassa.</p>
 <h2>Sinettien luettelo</h2>
-<p>Luettelo päivitetään joka päivä, ja se on saksaksi. Se tulee näkyviin, kun ensimmäinen sinetti on olemassa.</p>
-<p><a href="../../index.html" hreflang="de">Avaa luettelo</a></p>
-<h2>Luettelon sarakkeet</h2>
-<table>
-<thead><tr><th scope="col">Luettelossa (saksaksi)</th><th scope="col">Merkitys</th></tr></thead>
-<tbody>
-<tr><th scope="row" lang="de">Nr.</th><td>Nro</td></tr>
-<tr><th scope="row" lang="de">Erstellt (UTC)</th><td>Luotu (UTC)</td></tr>
-<tr><th scope="row" lang="de">Ereignisse</th><td>Tapahtumat</td></tr>
-<tr><th scope="row" lang="de">Belege</th><td>Tositteet</td></tr>
-<tr><th scope="row" lang="de">Letzter Hash</th><td>Viimeinen tiiviste</td></tr>
-<tr><th scope="row" lang="de">Siegel-Hash</th><td>Sinetin tiiviste</td></tr>
-<tr><th scope="row" lang="de">Schlüssel</th><td>Avain</td></tr>
-<tr><th scope="row" lang="de">Zeitstempel</th><td>Aikaleima</td></tr>
-</tbody>
-</table>
+<p>Luettelo päivitetään joka päivä. Se tulee näkyviin, kun ensimmäinen sinetti on olemassa.</p>
+<p><a href="../../index.fi.html">Avaa luettelo</a></p>
 <h2>Tarkista itse</h2>
 <p>Jos sinulla on lasku, kirjanpitopaketti tai päiväkirjan kopio, voit osoittaa avoimen lähdekoodin ppc-verify-ohjelmalla ja julkisilla avaimilla, ettei sitä ole muutettu sinetöinnin jälkeen.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>
