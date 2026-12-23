@@ -8,6 +8,18 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.5.0] – 2026-12-23
+
+Alle Ordnernamen auf Englisch (Stufe 0, vor dem ersten Siegel und dem ersten Schlüssel).
+
+### Geändert
+- Ordner `schluessel/` → `keys/`, ebenso `en/schluessel/` → `en/keys/`. Verweise in README, Erklärseiten und `.gitattributes` angepasst.
+- Ordner `web/texte/` → `web/texts/`; `web/bauen.py` liest die Texte von dort.
+
+### Unverändert
+- Dateinamen, auch `<id>.oeffentlich.json`, weil PPCShop diesen Namen festlegt.
+- Pfade auf dem Webserver: `/seal/` und `/opt/ppcshop-seal` bleiben, an nginx, Apache und sedat ist nichts zu ändern.
+
 ## [0.4.3] – 2026-12-23
 
 ### Geändert
@@ -99,7 +111,8 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...v0.4.1

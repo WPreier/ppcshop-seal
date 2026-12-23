@@ -11,7 +11,7 @@ Public seals of the journal of **PPCShop** (Penguin Power Communication, Ing. Wo
 | `seal/seal-NNNNNN.json` | Daily seal: range of journal sequence numbers, last hash of the chain, Merkle root of the receipts, hash of the previous seal; signed with **Ed25519** and **ML-DSA-65** (FIPS 204, quantum-safe) | daily run `siegel-taeglich.sh` at 02:15 Vienna time |
 | `seal/seal-NNNNNN.tsr` | Qualified timestamp according to RFC 3161 / eIDAS over the seal (as soon as the trust service provider has been chosen) | the same run |
 | `index.html`, `index.<language>.html` | List of all seals, German in `index.html` (also at `https://www.ppcshop.online/seal/`), English in `index.en.html`, further languages likewise | the same run |
-| `schluessel/<id>.oeffentlich.json` | Public keys of the signing VM | by hand, at every key change |
+| `keys/<id>.oeffentlich.json` | Public keys of the signing VM | by hand, at every key change |
 | `docs/` | Guides for the web server (see below) | by hand |
 | `en/` | English version of all documents, same paths | by hand |
 | `web/` | Page explaining the seals in 22 languages (see "Languages") | `web/bauen.py` |
@@ -25,7 +25,7 @@ The run only ever adds new seals and timestamps and never changes or deletes an 
 With the independent verification program from PPCShop (its own crypto implementation, RustCrypto):
 
 ```sh
-ppc-verify siegel seal/ <journal-export.jsonl> schluessel/<id>.oeffentlich.json
+ppc-verify siegel seal/ <journal-export.jsonl> keys/<id>.oeffentlich.json
 ```
 
 Without a journal export, the chain of seals itself can be verified (signatures, sequence, previous hash). Auditors (e.g. the tax authority) receive the journal export on request.
@@ -63,7 +63,7 @@ python3 web/bauen.py             # rebuild the pages after changing a text
 python3 web/bauen.py --pruefen   # check texts, pages, language pairs and links
 ```
 
-Changing texts: `web/texte/<code>.json`, then rebuild. New language: create a text file `web/texte/<code>.json` with the same keys as `de.json`, then rebuild; the switcher and language selection pick it up automatically. Anyone who changes a German document also updates the version under `en/`.
+Changing texts: `web/texts/<code>.json`, then rebuild. New language: create a text file `web/texts/<code>.json` with the same keys as `de.json`, then rebuild; the switcher and language selection pick it up automatically. Anyone who changes a German document also updates the version under `en/`.
 
 ## Versioning
 
