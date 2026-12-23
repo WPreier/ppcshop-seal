@@ -11,7 +11,7 @@
 | `seal/seal-NNNNNN.json` | Tagessiegel: Bereich der Journal-Folgenummern, letzter Hash der Kette, Merkle-Wurzel der Belege, Hash des Vorgänger-Siegels; signiert mit **Ed25519** und **ML-DSA-65** (FIPS 204, quantensicher) | täglicher Lauf `siegel-taeglich.sh` um 02:15 Wiener Zeit |
 | `seal/seal-NNNNNN.tsr` | qualifizierter Zeitstempel nach RFC 3161 / eIDAS über das Siegel (sobald der Vertrauensdiensteanbieter feststeht) | derselbe Lauf |
 | `index.html`, `index.<sprache>.html` | Liste aller Siegel, Deutsch in `index.html` (auch unter `https://www.ppcshop.online/seal/`), Englisch in `index.en.html`, weitere Sprachen ebenso | derselbe Lauf |
-| `schluessel/<id>.oeffentlich.json` | öffentliche Schlüssel der Signier-VM | von Hand, bei jedem Schlüsselwechsel |
+| `keys/<id>.oeffentlich.json` | öffentliche Schlüssel der Signier-VM | von Hand, bei jedem Schlüsselwechsel |
 | `docs/` | Anleitungen für den Webserver (siehe unten) | von Hand |
 | `en/` | englische Fassung aller Dokumente, gleiche Pfade | von Hand |
 | `web/` | Erklärseite zu den Siegeln in 22 Sprachen (siehe „Sprachen“) | `web/bauen.py` |
@@ -25,7 +25,7 @@ Der Lauf legt Siegel und Zeitstempel nur neu an und ändert oder löscht nie ein
 Mit dem unabhängigen Prüfprogramm aus PPCShop (eigene Krypto-Umsetzung, RustCrypto):
 
 ```sh
-ppc-verify siegel seal/ <journal-export.jsonl> schluessel/<id>.oeffentlich.json
+ppc-verify siegel seal/ <journal-export.jsonl> keys/<id>.oeffentlich.json
 ```
 
 Ohne Journal-Export lässt sich die Kette der Siegel selbst prüfen (Signaturen, Folge, Vorgänger-Hash). Den Journal-Export bekommen Prüfer (z. B. die Finanzbehörde) auf Anfrage.
@@ -63,7 +63,7 @@ python3 web/bauen.py             # Seiten nach einer Textänderung neu bauen
 python3 web/bauen.py --pruefen   # Texte, Seiten, Sprachpaare und Links prüfen
 ```
 
-Texte ändern: `web/texte/<code>.json`, dann neu bauen. Neue Sprache: eine Textdatei `web/texte/<code>.json` mit denselben Schlüsseln wie `de.json` anlegen, dann neu bauen; Umschalter und Sprachauswahl kommen von selbst dazu. Wer ein deutsches Dokument ändert, zieht die Fassung unter `en/` mit.
+Texte ändern: `web/texts/<code>.json`, dann neu bauen. Neue Sprache: eine Textdatei `web/texts/<code>.json` mit denselben Schlüsseln wie `de.json` anlegen, dann neu bauen; Umschalter und Sprachauswahl kommen von selbst dazu. Wer ein deutsches Dokument ändert, zieht die Fassung unter `en/` mit.
 
 ## Versionierung
 

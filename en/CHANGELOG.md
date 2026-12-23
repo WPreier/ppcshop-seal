@@ -8,6 +8,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 ## [Unreleased]
 
+## [0.5.0] – 2026-12-23
+
+All folder names in English (stage 0, before the first seal and the first key).
+
+### Changed
+- Folder `schluessel/` → `keys/`, likewise `en/schluessel/` → `en/keys/`. References in the README, the explanatory pages and `.gitattributes` adjusted.
+- Folder `web/texte/` → `web/texts/`; `web/bauen.py` reads the texts from there.
+
+### Unchanged
+- File names, including `<id>.oeffentlich.json`, because PPCShop defines this name.
+- Paths on the web server: `/seal/` and `/opt/ppcshop-seal` stay, nothing needs to be changed in nginx, Apache or sedat.
+
 ## [0.4.3] – 2026-12-23
 
 ### Changed
@@ -99,7 +111,8 @@ Stage 0: repository prepared, no seals yet.
 ### Changed
 - README: clarified that only `index.html` is rewritten on every run; seal, timestamp and key files are never changed.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...v0.4.1

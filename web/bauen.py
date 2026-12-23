@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Baut die mehrsprachigen Webseiten aus web/texte/*.json nach web/<sprache>/index.html.
+"""Baut die mehrsprachigen Webseiten aus web/texts/*.json nach web/<sprache>/index.html.
 
     python3 web/bauen.py             Seiten neu schreiben
     python3 web/bauen.py --pruefen   nur prüfen (Texte, erzeugte Seiten, Sprachpaare, Links)
 
-Nur Standardbibliothek. Neue Sprache: web/texte/<code>.json anlegen und neu bauen.
-Berührt nie seal/, schluessel/ oder index*.html im Hauptordner (die schreibt der Siegellauf).
+Nur Standardbibliothek. Neue Sprache: web/texts/<code>.json anlegen und neu bauen.
+Berührt nie seal/, keys/ oder index*.html im Hauptordner (die schreibt der Siegellauf).
 """
 import json
 import re
@@ -20,7 +20,7 @@ OEFFENTLICH = "https://www.ppcshop.online/seal/web/"
 VORRANG = ["de", "en"]  # stehen in der Sprachauswahl vorn, danach alphabetisch nach Code
 
 # Deutsche Dokumente mit englischer Fassung unter en/<gleicher Pfad>
-DOKUMENTE = ["README.md", "CHANGELOG.md", "schluessel/README.md"] + sorted(
+DOKUMENTE = ["README.md", "CHANGELOG.md", "keys/README.md"] + sorted(
     p.relative_to(WURZEL).as_posix() for p in (WURZEL / "docs").glob("*.md")
 )
 
@@ -46,7 +46,7 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 
 
 def texte_laden():
-    texte = {p.stem: json.loads(p.read_text("utf-8")) for p in (WEB / "texte").glob("*.json")}
+    texte = {p.stem: json.loads(p.read_text("utf-8")) for p in (WEB / "texts").glob("*.json")}
     folge = VORRANG + sorted(set(texte) - set(VORRANG))
     return {code: texte[code] for code in folge}
 
@@ -102,9 +102,9 @@ def seite(code, alle):
 <p><a href="../../{liste}">{t['liste_link']}</a></p>
 <h2>{t['pruefen_titel']}</h2>
 <p>{t['pruefen_text']}</p>
-<pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>
+<pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl keys/&lt;id&gt;.oeffentlich.json</code></pre>
 <ul>
-<li><a href="{GITHUB}/tree/main/schluessel">{t['schluessel']}</a></li>
+<li><a href="{GITHUB}/tree/main/keys">{t['schluessel']}</a></li>
 <li><a href="{doku}">{t['dokumentation']}</a></li>
 <li><a href="{GITHUB}">{t['quelltext']}</a></li>
 </ul>
@@ -166,10 +166,10 @@ def pruefen(alle, ziel):
     muster = alle["de"]
     for c, t in alle.items():
         if set(t) != set(muster):
-            fehler.append(f"texte/{c}.json: Schlüssel weichen ab: {sorted(set(t) ^ set(muster))}")
-        fehler += [f"texte/{c}.json: {k} ist leer" for k, v in t.items() if not v and k != "hinweis"]
+            fehler.append(f"texts/{c}.json: Schlüssel weichen ab: {sorted(set(t) ^ set(muster))}")
+        fehler += [f"texts/{c}.json: {k} ist leer" for k, v in t.items() if not v and k != "hinweis"]
         if c != "de" and not t.get("hinweis"):
-            fehler.append(f"texte/{c}.json: hinweis fehlt")
+            fehler.append(f"texts/{c}.json: hinweis fehlt")
     for p, inhalt in ziel.items():
         if not p.exists() or p.read_text("utf-8") != inhalt:
             fehler.append(f"{p.relative_to(WURZEL)}: nicht aktuell, web/bauen.py ausführen")
