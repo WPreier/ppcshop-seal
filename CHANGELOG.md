@@ -8,6 +8,12 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ## [Unreleased]
 
+## [0.4.3] – 2026-12-23
+
+### Geändert
+- Die Siegelliste gibt es ab PPCShop 0.8.29 auf Deutsch (`index.html`), Englisch (`index.en.html`) und in weiteren Sprachen. Jede Erklärseite unter `web/` verlinkt die Liste in ihrer Sprache; der Hinweis „nur auf Deutsch“ und die Übersetzung der Spaltenüberschriften entfallen.
+- README: Siegelliste je Sprache beschrieben.
+
 ## [0.4.2] – 2026-12-23
 
 ### Hinzugefügt
@@ -93,7 +99,8 @@ Stufe 0: Repository vorbereitet, noch keine Siegel.
 ### Geändert
 - README: klargestellt, dass nur `index.html` bei jedem Lauf neu geschrieben wird; Siegel-, Zeitstempel- und Schlüsseldateien werden nie geändert.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.1...v0.4.0

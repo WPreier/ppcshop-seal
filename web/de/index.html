@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -85,8 +83,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Jedes Siegel ist doppelt signiert, mit Ed25519 und mit ML-DSA-65 (FIPS 204). Beide Signaturen müssen gültig sein.</p>
 <p>Sobald der Anbieter feststeht, bestätigt zusätzlich ein qualifizierter Zeitstempel nach eIDAS (RFC 3161), wann das Siegel vorlag.</p>
 <h2>Liste der Siegel</h2>
-<p>Die Liste wird täglich aktualisiert und ist auf Deutsch. Sie erscheint, sobald das erste Siegel vorliegt.</p>
-<p><a href="../../index.html" hreflang="de">Liste öffnen</a></p>
+<p>Die Liste wird täglich aktualisiert. Sie erscheint, sobald das erste Siegel vorliegt.</p>
+<p><a href="../../index.html">Liste öffnen</a></p>
 <h2>Selbst prüfen</h2>
 <p>Wer eine Rechnung, ein Buchhaltungspaket oder eine Kopie des Journals hat, kann mit dem quelloffenen Programm ppc-verify und den öffentlichen Schlüsseln nachweisen, dass sie seit dem Siegel nicht verändert wurde.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>

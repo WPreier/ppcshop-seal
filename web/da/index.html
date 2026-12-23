@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -86,22 +84,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Hvert segl er signeret to gange, med Ed25519 og med ML-DSA-65 (FIPS 204). Begge signaturer skal være gyldige.</p>
 <p>Så snart udbyderen er valgt, bekræfter også et kvalificeret tidsstempel efter eIDAS (RFC 3161), hvornår seglet fandtes.</p>
 <h2>Liste over segl</h2>
-<p>Listen opdateres hver dag og er på tysk. Den vises, så snart det første segl findes.</p>
-<p><a href="../../index.html" hreflang="de">Åbn listen</a></p>
-<h2>Listens kolonner</h2>
-<table>
-<thead><tr><th scope="col">På listen (tysk)</th><th scope="col">Betydning</th></tr></thead>
-<tbody>
-<tr><th scope="row" lang="de">Nr.</th><td>Nr.</td></tr>
-<tr><th scope="row" lang="de">Erstellt (UTC)</th><td>Oprettet (UTC)</td></tr>
-<tr><th scope="row" lang="de">Ereignisse</th><td>Hændelser</td></tr>
-<tr><th scope="row" lang="de">Belege</th><td>Bilag</td></tr>
-<tr><th scope="row" lang="de">Letzter Hash</th><td>Sidste hashværdi</td></tr>
-<tr><th scope="row" lang="de">Siegel-Hash</th><td>Seglets hashværdi</td></tr>
-<tr><th scope="row" lang="de">Schlüssel</th><td>Nøgle</td></tr>
-<tr><th scope="row" lang="de">Zeitstempel</th><td>Tidsstempel</td></tr>
-</tbody>
-</table>
+<p>Listen opdateres hver dag. Den vises, så snart det første segl findes.</p>
+<p><a href="../../index.da.html">Åbn listen</a></p>
 <h2>Kontrollér selv</h2>
 <p>Den, der har en faktura, en regnskabspakke eller en kopi af journalen, kan med open source-programmet ppc-verify og de offentlige nøgler bevise, at indholdet ikke er ændret siden forseglingen.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>

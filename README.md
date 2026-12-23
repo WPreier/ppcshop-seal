@@ -10,7 +10,7 @@
 |---|---|---|
 | `seal/seal-NNNNNN.json` | Tagessiegel: Bereich der Journal-Folgenummern, letzter Hash der Kette, Merkle-Wurzel der Belege, Hash des Vorgänger-Siegels; signiert mit **Ed25519** und **ML-DSA-65** (FIPS 204, quantensicher) | täglicher Lauf `siegel-taeglich.sh` um 02:15 Wiener Zeit |
 | `seal/seal-NNNNNN.tsr` | qualifizierter Zeitstempel nach RFC 3161 / eIDAS über das Siegel (sobald der Vertrauensdiensteanbieter feststeht) | derselbe Lauf |
-| `index.html` | Liste aller Siegel (auch unter `https://www.ppcshop.online/seal/`) | derselbe Lauf |
+| `index.html`, `index.<sprache>.html` | Liste aller Siegel, Deutsch in `index.html` (auch unter `https://www.ppcshop.online/seal/`), Englisch in `index.en.html`, weitere Sprachen ebenso | derselbe Lauf |
 | `schluessel/<id>.oeffentlich.json` | öffentliche Schlüssel der Signier-VM | von Hand, bei jedem Schlüsselwechsel |
 | `docs/` | Anleitungen für den Webserver (siehe unten) | von Hand |
 | `en/` | englische Fassung aller Dokumente, gleiche Pfade | von Hand |
@@ -18,7 +18,7 @@
 | `VERSION`, `CHANGELOG.md` | Versionsnummer und Änderungen an Aufbau und Beschreibung (siehe „Versionierung“) | von Hand |
 | `LICENSE`, `NOTICE` | Lizenz und Herstellerangaben | von Hand |
 
-Der Lauf legt Siegel und Zeitstempel nur neu an und ändert oder löscht nie eine bestehende Datei; einzig `index.html` wird bei jedem Lauf neu geschrieben. Die Git-Historie ist damit eine zweite, öffentliche Kette: ein Siegel, das hier einmal stand, kann nicht unbemerkt verschwinden.
+Der Lauf legt Siegel und Zeitstempel nur neu an und ändert oder löscht nie eine bestehende Datei; einzig `index.html` und `index.<sprache>.html` werden bei jedem Lauf neu geschrieben. Die Git-Historie ist damit eine zweite, öffentliche Kette: ein Siegel, das hier einmal stand, kann nicht unbemerkt verschwinden.
 
 ## Prüfen
 
@@ -56,7 +56,7 @@ Maßgeblich ist Deutsch. Alle Dokumente gibt es auch auf Englisch unter [`en/`](
 
 Die öffentliche Erklärseite liegt unter `https://www.ppcshop.online/seal/web/` (Quelle: [`web/`](web/index.html)) in 22 Sprachen: Deutsch, Englisch, Dänisch, Estnisch, Finnisch, Französisch, Galicisch, Italienisch, Katalanisch, Kroatisch, Lettisch, Litauisch, Niederländisch, Polnisch, Portugiesisch, Rumänisch, Schwedisch, Slowakisch, Slowenisch, Spanisch, Tschechisch und Ungarisch. Auswahl: Amtssprachen der EU mit mehr als 1 Million Muttersprachlern ohne Griechisch und Bulgarisch, dazu Katalanisch und Galicisch. Die Übersetzungen sind maschinell erstellt und noch nicht von Muttersprachlern geprüft; das steht auch auf den Seiten.
 
-Die Liste der Siegel selbst (`index.html`) erzeugt PPCShop, derzeit nur auf Deutsch. Die Erklärseiten verlinken sie und übersetzen die Spaltenüberschriften.
+Die Liste der Siegel selbst erzeugt PPCShop (ab 0.8.29) auf Deutsch (`index.html`), Englisch (`index.en.html`) und in den übrigen Sprachen der Erklärseite (`index.<sprache>.html`). Jede Erklärseite verlinkt die Liste in ihrer Sprache.
 
 ```sh
 python3 web/bauen.py             # Seiten nach einer Textänderung neu bauen

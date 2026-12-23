@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -86,22 +84,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Každá pečeť je podepsána dvakrát, pomocí Ed25519 a ML-DSA-65 (FIPS 204). Oba podpisy musí být platné.</p>
 <p>Jakmile bude vybrán poskytovatel, potvrdí také kvalifikované časové razítko podle eIDAS (RFC 3161), kdy pečeť existovala.</p>
 <h2>Seznam pečetí</h2>
-<p>Seznam se aktualizuje denně a je v němčině. Objeví se, jakmile bude existovat první pečeť.</p>
-<p><a href="../../index.html" hreflang="de">Otevřít seznam</a></p>
-<h2>Sloupce seznamu</h2>
-<table>
-<thead><tr><th scope="col">V seznamu (německy)</th><th scope="col">Význam</th></tr></thead>
-<tbody>
-<tr><th scope="row" lang="de">Nr.</th><td>Č.</td></tr>
-<tr><th scope="row" lang="de">Erstellt (UTC)</th><td>Vytvořeno (UTC)</td></tr>
-<tr><th scope="row" lang="de">Ereignisse</th><td>Události</td></tr>
-<tr><th scope="row" lang="de">Belege</th><td>Doklady</td></tr>
-<tr><th scope="row" lang="de">Letzter Hash</th><td>Poslední hash</td></tr>
-<tr><th scope="row" lang="de">Siegel-Hash</th><td>Hash pečeti</td></tr>
-<tr><th scope="row" lang="de">Schlüssel</th><td>Klíč</td></tr>
-<tr><th scope="row" lang="de">Zeitstempel</th><td>Časové razítko</td></tr>
-</tbody>
-</table>
+<p>Seznam se aktualizuje denně. Objeví se, jakmile bude existovat první pečeť.</p>
+<p><a href="../../index.cs.html">Otevřít seznam</a></p>
 <h2>Ověřte si to sami</h2>
 <p>Kdo má fakturu, účetní balíček nebo kopii deníku, může pomocí open source programu ppc-verify a veřejných klíčů prokázat, že se od zapečetění nezměnily.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>

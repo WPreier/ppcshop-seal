@@ -5,7 +5,7 @@
     python3 web/bauen.py --pruefen   nur prüfen (Texte, erzeugte Seiten, Sprachpaare, Links)
 
 Nur Standardbibliothek. Neue Sprache: web/texte/<code>.json anlegen und neu bauen.
-Berührt nie seal/, schluessel/ oder die index.html im Hauptordner (die schreibt der Siegellauf).
+Berührt nie seal/, schluessel/ oder index*.html im Hauptordner (die schreibt der Siegellauf).
 """
 import json
 import re
@@ -31,8 +31,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -81,19 +79,9 @@ def sprachliste(alle, aktuell, pfad):
 
 
 def seite(code, alle):
-    t = {k: escape(v) if isinstance(v, str) else v for k, v in alle[code].items()}
-    if code == "de":
-        zeilen = ""
-    else:
-        zeilen = "".join(
-            f'<tr><th scope="row" lang="de">{escape(d)}</th><td>{escape(u)}</td></tr>\n'
-            for d, u in zip(alle["de"]["spalten"], t["spalten"])
-        )
-        zeilen = (
-            f"<h2>{t['spalten_titel']}</h2>\n<table>\n<thead><tr>"
-            f'<th scope="col">{t["spalten_liste"]}</th><th scope="col">{t["spalten_bedeutung"]}</th>'
-            f"</tr></thead>\n<tbody>\n{zeilen}</tbody>\n</table>\n"
-        )
+    t = {k: escape(v) for k, v in alle[code].items()}
+    # PPCShop schreibt je Sprache eine Liste: index.html (Deutsch), sonst index.<code>.html
+    liste = "index.html" if code == "de" else f"index.{code}.html"
     doku = f"{GITHUB}/blob/main/{'README.md' if code == 'de' else 'en/README.md'}"
     hinweis = f'<p class="hinweis">{t["hinweis"]}</p>\n' if t["hinweis"] else ""
     return (
@@ -111,8 +99,8 @@ def seite(code, alle):
 <p>{t['absatz_zeitstempel']}</p>
 <h2>{t['liste_titel']}</h2>
 <p>{t['liste_text']}</p>
-<p><a href="../../index.html" hreflang="de">{t['liste_link']}</a></p>
-{zeilen}<h2>{t['pruefen_titel']}</h2>
+<p><a href="../../{liste}">{t['liste_link']}</a></p>
+<h2>{t['pruefen_titel']}</h2>
 <p>{t['pruefen_text']}</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>
 <ul>
@@ -179,8 +167,6 @@ def pruefen(alle, ziel):
     for c, t in alle.items():
         if set(t) != set(muster):
             fehler.append(f"texte/{c}.json: Schlüssel weichen ab: {sorted(set(t) ^ set(muster))}")
-        elif len(t["spalten"]) != len(muster["spalten"]):
-            fehler.append(f"texte/{c}.json: Zahl der Spalten weicht ab")
         fehler += [f"texte/{c}.json: {k} ist leer" for k, v in t.items() if not v and k != "hinweis"]
         if c != "de" and not t.get("hinweis"):
             fehler.append(f"texte/{c}.json: hinweis fehlt")

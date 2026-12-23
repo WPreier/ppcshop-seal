@@ -34,8 +34,6 @@ a { color: #0b57a4; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
 nav a { display: inline-block; padding: .25rem 0; }
 [aria-current] { font-weight: 700; }
-table { border-collapse: collapse; }
-th, td { border-bottom: 1px solid #ccc; padding: .4rem 1rem .4rem 0; text-align: left; vertical-align: top; }
 pre { overflow-x: auto; background: #f2f2f2; padding: .75rem; }
 .hinweis { border-left: .25rem solid #0b57a4; padding-left: .75rem; }
 .sprung { position: absolute; left: -100vw; }
@@ -86,22 +84,8 @@ footer { border-top: 1px solid #ccc; margin-top: 2rem; }
 <p>Elk zegel is dubbel ondertekend, met Ed25519 en met ML-DSA-65 (FIPS 204). Beide handtekeningen moeten geldig zijn.</p>
 <p>Zodra de aanbieder is gekozen, bevestigt ook een gekwalificeerd tijdstempel volgens eIDAS (RFC 3161) wanneer het zegel bestond.</p>
 <h2>Lijst van zegels</h2>
-<p>De lijst wordt dagelijks bijgewerkt en is in het Duits. Ze verschijnt zodra het eerste zegel bestaat.</p>
-<p><a href="../../index.html" hreflang="de">Lijst openen</a></p>
-<h2>Kolommen van de lijst</h2>
-<table>
-<thead><tr><th scope="col">In de lijst (Duits)</th><th scope="col">Betekenis</th></tr></thead>
-<tbody>
-<tr><th scope="row" lang="de">Nr.</th><td>Nr.</td></tr>
-<tr><th scope="row" lang="de">Erstellt (UTC)</th><td>Aangemaakt (UTC)</td></tr>
-<tr><th scope="row" lang="de">Ereignisse</th><td>Gebeurtenissen</td></tr>
-<tr><th scope="row" lang="de">Belege</th><td>Boekingsstukken</td></tr>
-<tr><th scope="row" lang="de">Letzter Hash</th><td>Laatste hash</td></tr>
-<tr><th scope="row" lang="de">Siegel-Hash</th><td>Hash van het zegel</td></tr>
-<tr><th scope="row" lang="de">Schlüssel</th><td>Sleutel</td></tr>
-<tr><th scope="row" lang="de">Zeitstempel</th><td>Tijdstempel</td></tr>
-</tbody>
-</table>
+<p>De lijst wordt dagelijks bijgewerkt. Ze verschijnt zodra het eerste zegel bestaat.</p>
+<p><a href="../../index.nl.html">Lijst openen</a></p>
 <h2>Zelf controleren</h2>
 <p>Wie een factuur, een boekhoudpakket of een kopie van het journaal heeft, kan met het opensourceprogramma ppc-verify en de openbare sleutels aantonen dat het sinds de verzegeling niet is gewijzigd.</p>
 <pre tabindex="0"><code>ppc-verify siegel seal/ journal.jsonl schluessel/&lt;id&gt;.oeffentlich.json</code></pre>

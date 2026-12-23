@@ -8,6 +8,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 ## [Unreleased]
 
+## [0.4.3] – 2026-12-23
+
+### Changed
+- From PPCShop 0.8.29 on, the list of seals is available in German (`index.html`), English (`index.en.html`) and further languages. Each explanatory page under `web/` links to the list in its own language; the note "in German only" and the translation of the column headings are gone.
+- README: list of seals per language described.
+
 ## [0.4.2] – 2026-12-23
 
 ### Added
@@ -93,7 +99,8 @@ Stage 0: repository prepared, no seals yet.
 ### Changed
 - README: clarified that only `index.html` is rewritten on every run; seal, timestamp and key files are never changed.
 
-[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/WPreier/ppcshop-seal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/WPreier/ppcshop-seal/compare/v0.3.1...v0.4.0
